@@ -7,7 +7,7 @@ import { leaders } from "../data/leaders";
 function LeaderCard({ leader, lang }) {
   const ref = useReveal();
   return (
-    <div ref={ref} className="reveal text-center group hover-lift">
+    <div ref={ref} className="reveal text-center group transition-transform duration-300 hover:-translate-y-1.5">
       <div className="relative mx-auto mb-4 w-28 h-28 md:w-36 md:h-36">
         <div className="w-full h-full rounded-full overflow-hidden border-2 border-orange-500/30 group-hover:border-orange-500/70 transition-colors duration-300 shadow-lg shadow-orange-950/30">
           <img
@@ -23,7 +23,7 @@ function LeaderCard({ leader, lang }) {
       </div>
 
       <h3
-        className={`font-display font-bold text-white text-base mb-1 ${
+        className={`font-display font-bold text-[#1c0f07] dark:text-white text-base mb-1 ${
           lang === "mr" ? "font-deva" : ""
         }`}
       >
@@ -31,7 +31,7 @@ function LeaderCard({ leader, lang }) {
       </h3>
 
       <p
-        className={`text-white/40 text-xs line-clamp-2 ${lang === "mr" ? "font-deva" : ""}`}
+        className={`text-[#6b5344] dark:text-white/40 text-xs line-clamp-2 pt-0.5 ${lang === "mr" ? "font-deva leading-relaxed" : "leading-normal"}`}
       >
         {leader.role[lang] || leader.role.en}
       </p>
@@ -61,7 +61,7 @@ export default function Leadership() {
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="bg-[#1a0a00] text-white text-sm px-3 pr-1 py-2 rounded-lg border border-orange-500/30 focus:outline-none"
+              className="bg-white dark:bg-[#1a0a00] text-[#1c0f07] dark:text-white text-sm px-3 pr-1 py-2 rounded-lg border border-orange-500/30 focus:outline-none"
             >
               {Object.keys(leaders).map((key) => (
                 <option key={key} value={key}>

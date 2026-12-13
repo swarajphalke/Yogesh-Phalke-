@@ -6,7 +6,7 @@
  
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="images/icon/icon.png" />
+    <link rel="icon" type="image/png" href="/images/icon/icon.png" />
 <link rel="canonical" href="https://www.yogeshphalke.in/" />
 
 <link rel="apple-touch-icon" href="/images/icon/icon.png" />
@@ -62,8 +62,19 @@
   name="twitter:image"
   content="https://www.yogeshphalke.in/images/icon/icon.png"
 />
-<meta name="theme-color" content="#f97316" />
-
+    <meta name="theme-color" content="#f97316" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme !== "light") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

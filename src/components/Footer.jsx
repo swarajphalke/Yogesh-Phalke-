@@ -3,7 +3,7 @@ import { useLang } from "../context/LangContext";
 import { FacebookIcon, InstagramIcon, WhatsappIcon } from "./SocialIcons";
 import { Phone, Mail, MapPin } from "lucide-react";
 export default function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const navLinks = [
     { name: "home", path: "/" },
@@ -28,11 +28,11 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#080100] border-t border-orange-900/20 relative overflow-hidden">
+    <footer className="bg-[#f6ede3] dark:bg-[#080100] border-t border-orange-500/20 dark:border-orange-900/20 relative overflow-hidden transition-colors duration-300">
       {/* Ambient glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-orange-900/10 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-orange-500/5 dark:from-orange-900/10 via-transparent to-transparent pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:py-14 relative z-10">
         <div className="grid sm:grid-cols-3 gap-10 mb-12">
           {/* Brand Section */}
           <div className="space-y-4">
@@ -43,10 +43,10 @@ export default function Footer() {
                 className="w-11 h-11 object-cover rounded-full shadow-lg border border-orange-500/20"
               />
               <div>
-                <div className="text-white font-semibold text-sm tracking-wide font-display">
+                <div className="text-[#1c0f07] dark:text-white font-semibold text-sm tracking-wide font-display">
                   Yogesh Phalke
                 </div>
-                <div className="text-orange-400 text-xs font-deva">
+                <div className="text-orange-600 dark:text-orange-400 text-xs font-deva">
                   जिल्हाध्यक्ष, सातारा
                 </div>
               </div>
@@ -54,13 +54,17 @@ export default function Footer() {
 
             {/* Active badge */}
             <div className="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-3 py-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
-              <span className="text-orange-400/80 text-[10px] tracking-widest uppercase">
-                Shiv Kamgar Sena
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 dark:bg-orange-400 animate-pulse" />
+              <span
+                className={`text-orange-700 dark:text-orange-400/80 ${
+                  lang === "mr" ? "font-deva text-xs" : "text-[10px] tracking-widest uppercase"
+                }`}
+              >
+                {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
               </span>
             </div>
 
-            <p className="text-white/35 text-sm leading-relaxed border-l-2 border-orange-500/20 pl-3">
+            <p className="text-[#5c4536] dark:text-white/35 text-sm leading-relaxed border-l-2 border-orange-500/30 dark:border-orange-500/20 pl-3">
               Shiv Sena · Wai, Satara District
               <br />
               Maharashtra
@@ -69,9 +73,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <div className="flex items-center gap-2 text-orange-400 text-[10px] uppercase tracking-widest font-semibold mb-5">
+            <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400 text-[10px] uppercase tracking-widest font-semibold mb-5">
               Quick Links
-              <div className="flex-1 h-px bg-orange-500/20" />
+              <div className="flex-1 h-px bg-orange-500/25 dark:bg-orange-500/20" />
             </div>
 
             <div className="space-y-3">
@@ -79,9 +83,9 @@ export default function Footer() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="flex items-center gap-2 text-white/40 hover:text-orange-400 text-sm transition-all duration-300 group"
+                  className="flex items-center gap-2 text-[#5c4536] dark:text-white/40 hover:text-orange-600 dark:hover:text-orange-400 text-sm transition-all duration-300 group"
                 >
-                  <span className="text-orange-400/40 group-hover:text-orange-400">
+                  <span className="text-orange-500/60 dark:text-orange-400/40 group-hover:text-orange-600 dark:group-hover:text-orange-400">
                     ›
                   </span>
                   {t.nav[link.name]}
@@ -92,9 +96,9 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <div className="flex items-center gap-2 text-orange-400 text-[10px] uppercase tracking-widest font-semibold mb-5">
+            <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400 text-[10px] uppercase tracking-widest font-semibold mb-5">
               Connect
-              <div className="flex-1 h-px bg-orange-500/20" />
+              <div className="flex-1 h-px bg-orange-500/25 dark:bg-orange-500/20" />
             </div>
 
             <div className="flex gap-3 mb-6">
@@ -106,7 +110,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="w-10 h-10 rounded-xl bg-white/4 border border-white/10 flex items-center justify-center text-white/40 hover:text-orange-400 hover:border-orange-500/40 hover:bg-orange-500/8 transition-all duration-300 hover:scale-110"
+                  className="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/5 border border-orange-500/20 dark:border-white/10 flex items-center justify-center text-[#5c4536] dark:text-white/50 hover:text-orange-600 dark:hover:text-orange-400 hover:border-orange-500/40 hover:bg-orange-500/10 dark:hover:bg-orange-500/10 transition-all duration-300 hover:scale-110"
                 >
                   <Icon size={17} />
                 </a>
@@ -132,16 +136,16 @@ export default function Footer() {
               ].map(({ icon: Icon, text, href }) => (
                 <div
                   key={text}
-                  className="flex items-center gap-3 text-white/35 text-sm"
+                  className="flex items-center gap-3 text-[#5c4536] dark:text-white/35 text-sm"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-orange-500/10 border border-orange-500/15 flex items-center justify-center flex-shrink-0">
-                    <Icon size={14} className="text-orange-400" />
+                  <div className="w-7 h-7 rounded-lg bg-orange-500/10 border border-orange-500/20 dark:border-orange-500/15 flex items-center justify-center flex-shrink-0">
+                    <Icon size={14} className="text-orange-600 dark:text-orange-400" />
                   </div>
 
                   {href ? (
                     <a
                       href={href}
-                      className="hover:text-orange-400 transition-colors"
+                      className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
                     >
                       {text}
                     </a>
@@ -158,12 +162,12 @@ export default function Footer() {
         <div className="h-px bg-gradient-to-r from-transparent via-orange-500/25 to-transparent mb-6" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-white/25 text-[11px]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[#6b5344] dark:text-white/25 text-[11px]">
           <p>{t.footer.rights}</p>
-          <span className="text-orange-500/30">❖</span>
+          <span className="text-orange-500/40 dark:text-orange-500/30">❖</span>
           <p>
             Developed by{" "}
-            <span className="text-orange-400 font-medium hover:text-orange-300 transition-colors cursor-default">
+            <span className="text-orange-600 dark:text-orange-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors cursor-default">
               Swaraj
             </span>
           </p>

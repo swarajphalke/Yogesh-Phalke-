@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useLang } from '../context/LangContext'
 import SectionHeader from '../components/SectionHeader'
 import { useReveal } from '../components/useReveal'
@@ -23,6 +23,7 @@ function GalleryGrid({ images, onOpen }) {
             alt={`Gallery ${i + 1}`}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
             loading="lazy"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
             <div className="w-10 h-10 rounded-full bg-orange-500/80 flex items-center justify-center">
@@ -52,6 +53,17 @@ export default function Gallery() {
   const close = () => setLightboxIdx(null)
   const prev = () => setLightboxIdx(i => (i - 1 + images.length) % images.length)
   const next = () => setLightboxIdx(i => (i + 1) % images.length)
+
+  useEffect(() => {
+    if (lightboxIdx === null) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIdx(null)
+      else if (e.key === 'ArrowLeft') setLightboxIdx(i => (i - 1 + images.length) % images.length)
+      else if (e.key === 'ArrowRight') setLightboxIdx(i => (i + 1) % images.length)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxIdx, images.length])
 
   return (
     <section id="gallery" className="py-20 md:py-28 pattern-bg">

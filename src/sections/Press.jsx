@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
@@ -30,7 +30,7 @@ function PressCard({ note, lang, onOpen }) {
       <div className="p-4">
         <div className="flex items-center mb-2 gap-2">
           {/* LEFT (Source) */}
-          <div className="flex items-center gap-2 text-orange-400 min-w-0 flex-1">
+          <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400 min-w-0 flex-1">
             <Newspaper size={14} />
             <span className="text-xs font-semibold truncate">
               {note.source}
@@ -38,20 +38,20 @@ function PressCard({ note, lang, onOpen }) {
           </div>
 
           {/* RIGHT (Date) */}
-          <div className="flex items-center gap-1 text-white/40 text-xs whitespace-nowrap">
+          <div className="flex items-center gap-1 text-[#7c6557] dark:text-white/40 text-xs whitespace-nowrap">
             <Calendar size={11} />
             <span>{note.date}</span>
           </div>
         </div>
 
         <h3
-          className={`text-white font-semibold text-sm mb-1 ${lang === "mr" ? "font-deva" : ""}`}
+          className={`text-[#1c0f07] dark:text-white font-semibold text-sm mb-1 ${lang === "mr" ? "font-deva" : ""}`}
         >
           {note.title[lang] || note.title.en}
         </h3>
 
         <p
-          className={`text-white/50 text-xs ${lang === "mr" ? "font-deva" : ""}`}
+          className={`text-[#5c4536] dark:text-white/50 text-xs ${lang === "mr" ? "font-deva" : ""}`}
         >
           {note.desc[lang] || note.desc.en}
         </p>
@@ -63,6 +63,15 @@ function PressCard({ note, lang, onOpen }) {
 export default function Press() {
   const { t, lang } = useLang();
 const [selectedNote, setSelectedNote] = useState(null);
+
+  useEffect(() => {
+    if (!selectedNote) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedNote(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedNote]);
   return (
     <section id="press" className="py-20 md:py-28 pattern-bg">
       <div className="max-w-7xl mx-auto px-4">

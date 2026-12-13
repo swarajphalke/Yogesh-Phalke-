@@ -10,7 +10,7 @@ const [expanded, setExpanded] = useState(false);
   return (
     <div
       ref={ref}
-      className="reveal group relative isolate rounded-3xl overflow-hidden bg-[#140600] border border-orange-500/10 hover:border-orange-500/40 transition-all duration-500 hover:-translate-y-2"
+      className="reveal group relative isolate rounded-3xl overflow-hidden bg-[#fdf8f3] dark:bg-[#140600] border border-orange-500/20 dark:border-orange-500/10 hover:border-orange-500/40 shadow-lg shadow-orange-950/10 dark:shadow-none transition-all duration-500 hover:-translate-y-2"
       style={{ transitionDelay: `${delay}ms` }}
     >
       {/* Image Wrapper */}
@@ -21,18 +21,18 @@ const [expanded, setExpanded] = useState(false);
           title={name.en}
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu will-change-transform"
+          className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-[#140600]/60 via-[#140600]/20 to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-[#fdf8f3]/45 via-transparent dark:from-[#140600]/60 dark:via-[#140600]/20 to-transparent pointer-events-none"></div>
       </div>
 
       {/* Content */}
       <div className="absolute bottom-0 left-0 w-full p-5">
-        <div className="bg-[#1a0700]/75 backdrop-blur-xl border border-orange-500/20 rounded-2xl p-5 shadow-xl bg-clip-padding">
+        <div className="bg-[#fdf8f3]/95 dark:bg-[#1a0700]/90 border border-orange-500/25 dark:border-orange-500/20 rounded-2xl p-5 shadow-xl">
           {/* Name */}
-          <h3 className="text-white text-xl font-semibold mb-1 tracking-wide">
+          <h3 className="text-[#1c0f07] dark:text-white text-xl font-semibold mb-1 tracking-wide">
             {name[lang]}
           </h3>
 
@@ -40,11 +40,11 @@ const [expanded, setExpanded] = useState(false);
 
           {/* Desktop */}
           <div className="hidden md:block">
-            <p className="text-white/70 text-sm leading-relaxed mb-3">
+            <p className="text-[#4a3528] dark:text-white/70 text-sm leading-relaxed mb-3">
               {info[lang]}
             </p>
 
-            <p className="text-orange-400 text-sm italic leading-relaxed">
+            <p className="text-orange-600 dark:text-orange-400 text-sm italic leading-relaxed">
               “{quote[lang]}”
             </p>
           </div>
@@ -54,22 +54,22 @@ const [expanded, setExpanded] = useState(false);
             {!expanded ? (
               <button
                 onClick={() => setExpanded(true)}
-                className="text-orange-400 text-sm font-medium hover:text-orange-300 transition-colors"
+                className="text-orange-600 dark:text-orange-400 text-sm font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors"
               >
                 {lang === "mr" ? "पुढे वाचा" : "Read More"}
               </button>
             ) : (
               <>
-                <p className="text-white/70 text-sm leading-relaxed mb-3">
+                <p className="text-[#4a3528] dark:text-white/70 text-sm leading-relaxed mb-3">
                   {info[lang]}
                 </p>
 
-                <p className="text-orange-400 text-sm italic leading-relaxed">
+                <p className="text-orange-600 dark:text-orange-400 text-sm italic leading-relaxed">
                   “{quote[lang]}”
                 </p>
                 <button
                   onClick={() => setExpanded(false)}
-                  className="mt-3 text-orange-400 text-sm font-medium hover:text-orange-300 transition-colors"
+                  className="mt-3 text-orange-600 dark:text-orange-400 text-sm font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors"
                 >
                   {lang === "mr" ? "कमी वाचा" : "Read Less"}
                 </button>

@@ -64,7 +64,7 @@ ${message}`;
         <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           <div ref={infoRef} className="reveal space-y-8">
             <div>
-              <h3 className="font-display text-xl font-bold inline-block text-white mb-6">
+              <h3 className="font-display text-xl font-bold inline-block text-[#1c0f07] dark:text-white mb-6">
                 {lang === "mr" ? "संपर्क माहिती" : "Contact Information"}
               </h3>
               <div className="space-y-5">
@@ -90,22 +90,22 @@ ${message}`;
                 ].map(({ icon: Icon, label, val, href }) => (
                   <div key={label} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon size={16} className="text-orange-400" />
+                      <Icon size={16} className="text-orange-600 dark:text-orange-400" />
                     </div>
                     <div>
-                      <div className="text-white/30 text-xs uppercase tracking-wider mb-1">
+                      <div className="text-[#7c6557] dark:text-white/30 text-xs uppercase tracking-wider mb-1">
                         {label}
                       </div>
                       {href ? (
                         <a
                           href={href}
-                          className="text-white/80 hover:text-orange-400 transition-colors text-sm"
+                          className="text-[#4a3528] dark:text-white/80 hover:text-orange-600 dark:hover:text-orange-400 transition-colors text-sm"
                         >
                           {val}
                         </a>
                       ) : (
                         <p
-                          className={`text-white/80 text-sm ${lang === "mr" ? "font-deva" : ""}`}
+                          className={`text-[#4a3528] dark:text-white/80 text-sm ${lang === "mr" ? "font-deva" : ""}`}
                         >
                           {val}
                         </p>
@@ -116,7 +116,7 @@ ${message}`;
               </div>
             </div>
             <div>
-              <div className="text-white/30 text-xs uppercase tracking-wider mb-4">
+              <div className="text-[#7c6557] dark:text-white/30 text-xs uppercase tracking-wider mb-4">
                 {lang === "mr" ? "सोशल मीडिया" : "Social Media"}
               </div>
               <div className="flex gap-3">
@@ -128,14 +128,14 @@ ${message}`;
                     rel="noopener noreferrer"
                     aria-label={label}
                     title={label}
-                    className="w-10 h-10 glass rounded-xl flex items-center justify-center text-white/40 hover:text-orange-400 transition-colors hover-lift"
+                    className="w-10 h-10 rounded-xl bg-white/80 dark:bg-white/5 border border-orange-500/20 dark:border-white/10 flex items-center justify-center text-[#5c4536] dark:text-white/50 hover:text-orange-600 dark:hover:text-orange-400 hover:border-orange-500/40 hover:bg-orange-500/10 dark:hover:bg-orange-500/10 transition-all duration-300 hover:scale-110"
                   >
-                    <Icon size={16} />
+                    <Icon size={17} />
                   </a>
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl overflow-hidden border border-orange-900/30 h-48">
+            <div className="rounded-2xl overflow-hidden border border-orange-500/25 dark:border-orange-900/30 h-48">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7591.227116460752!2d73.87637518636622!3d17.950169438797612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc25d24739b748b%3A0xa8d4254863978f5c!2sSiddhanathwadi%2C%20Wai%2C%20Maharashtra%20412803!5e0!3m2!1sen!2sin!4v1777922580773!5m2!1sen!2sin"
                 width="100%"
@@ -150,7 +150,7 @@ ${message}`;
           </div>
           <div ref={formRef} className="reveal">
             <div className="glass rounded-2xl p-6 md:p-8">
-              <h3 className="font-display text-xl font-bold text-white mb-6">
+              <h3 className="font-display text-xl font-bold text-[#1c0f07] dark:text-white mb-6">
                 {lang === "mr" ? "संदेश पाठवा" : "Send a Message"}
               </h3>
               {sent ? (
@@ -162,16 +162,16 @@ ${message}`;
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      className="text-green-400"
+                      className="text-green-600 dark:text-green-400"
                       viewBox="0 0 24 24"
                     >
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
                   </div>
-                  <p className="text-white font-medium">
+                  <p className="text-[#1c0f07] dark:text-white font-medium">
                     {lang === "mr" ? "संदेश पाठविला!" : "Message Sent!"}
                   </p>
-                  <p className="text-white/40 text-sm mt-1">
+                  <p className="text-[#6b5344] dark:text-white/40 text-sm mt-1">
                     {lang === "mr"
                       ? "लवकरच उत्तर मिळेल."
                       : "We will get back to you soon."}
@@ -185,7 +185,7 @@ ${message}`;
                     { label: c.formEmail, type: "email", name: "email" },
                   ].map((f) => (
                     <div key={f.name}>
-                      <label className="text-white/40 text-xs uppercase tracking-wider block mb-2">
+                      <label className="text-[#7c6557] dark:text-white/40 text-xs uppercase tracking-wider block mb-2">
                         {f.label}
                       </label>
                       <input
@@ -193,13 +193,13 @@ ${message}`;
                         name={f.name}
                         autoComplete={f.name}
                         required
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-colors"
+                        className="w-full bg-white/80 dark:bg-white/5 border border-orange-500/25 dark:border-white/10 rounded-xl px-4 py-3 text-[#1c0f07] dark:text-white text-sm placeholder-[#9c8577] dark:placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-colors"
                         placeholder={f.label}
                       />
                     </div>
                   ))}
                   <div>
-                    <label className="text-white/40 text-xs uppercase tracking-wider block mb-2">
+                    <label className="text-[#7c6557] dark:text-white/40 text-xs uppercase tracking-wider block mb-2">
                       {c.formMsg}
                     </label>
                     <textarea
@@ -207,7 +207,7 @@ ${message}`;
                       rows={5}
                       autoComplete="off"
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-colors resize-none"
+                      className="w-full bg-white/80 dark:bg-white/5 border border-orange-500/25 dark:border-white/10 rounded-xl px-4 py-3 text-[#1c0f07] dark:text-white text-sm placeholder-[#9c8577] dark:placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-colors resize-none"
                       placeholder={c.formMsg}
                     />
                   </div>

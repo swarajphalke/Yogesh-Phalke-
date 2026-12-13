@@ -16,23 +16,15 @@ function Card({ icon: Icon, title, text, delay }) {
       style={{ transitionDelay: `${delay}ms` }}
     >
       <div className="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/20 flex items-center justify-center mb-4">
-        <Icon size={22} className="text-orange-400" />
+        <Icon size={22} className="text-orange-600 dark:text-orange-400" />
       </div>
-      <h3 className="font-display text-lg font-bold text-white mb-3">
+      <h3 className="font-display text-lg font-bold text-[#1c0f07] dark:text-white mb-3">
         {title}
       </h3>
-      <p className="text-white/55 text-sm leading-relaxed">{text}</p>
+      <p className="text-[#5c4536] dark:text-white/55 text-sm leading-relaxed">{text}</p>
     </div>
   );
 }
-
-export default function About() {
-  const { t, lang } = useLang();
-  const a = t.about;
-  const textRef = useReveal();
-  const imgRef = useReveal();
-
-  const [readMore, setReadMore] = useState(false);
 
 const images = [
   {
@@ -53,6 +45,14 @@ const images = [
   },
 ];
 
+export default function About() {
+  const { t, lang } = useLang();
+  const a = t.about;
+  const textRef = useReveal();
+  const imgRef = useReveal();
+
+  const [readMore, setReadMore] = useState(false);
+
  const [currentImage, setCurrentImage] = useState(0);
 
  useEffect(() => {
@@ -72,7 +72,7 @@ const images = [
           {/* Image column */}
           <div ref={imgRef} className="reveal order-2 lg:order-1">
             <div className="relative w-full max-w-md mx-auto lg:mx-0">
-              <div className="relative w-full h-[500px] rounded-3xl overflow-hidden border border-orange-900/30 shadow-2xl shadow-orange-950/50">
+              <div className="relative w-full h-[500px] rounded-3xl overflow-hidden border border-orange-500/25 dark:border-orange-900/30 shadow-xl shadow-orange-950/15 dark:shadow-2xl dark:shadow-orange-950/50">
                 {images.map((image, index) => (
                   <img
                     key={index}
@@ -81,26 +81,26 @@ const images = [
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding="async"
-                    className={`absolute top-0 left-0 w-full h-full object-cover object-center transition-all duration-[2000ms] ease-in-out ${
+                    className={`absolute top-0 left-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
                       index === currentImage
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-105"
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
                     }`}
                   />
                 ))}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f0500]/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#fdf8f3]/45 dark:from-[#0f0500]/70 via-transparent to-transparent" />
               </div>
 
               {/* Accent border */}
               <div className="absolute -bottom-4 -right-4 w-full h-full rounded-3xl border-2 border-orange-500/20 -z-10" />
 
               {/* Badge */}
-              <div className="absolute bottom-6 left-6 glass rounded-xl px-4 py-3">
-                <div className="text-orange-400 text-lg font-bold">
+              <div className="absolute bottom-6 left-6 bg-[#fdf8f3]/95 dark:bg-[#1a0700]/90 border border-orange-500/25 rounded-xl px-4 py-3 shadow-lg">
+                <div className="text-orange-600 dark:text-orange-400 text-lg font-bold">
                   जिल्हाध्यक्ष, शिव कामगार सेना
                 </div>
-                <div className="text-white font-semibold text-base">
+                <div className="text-[#1c0f07] dark:text-white font-semibold text-base">
                   सातारा जिल्हा
                 </div>
               </div>
@@ -111,7 +111,7 @@ const images = [
           <div ref={textRef} className="reveal order-1 lg:order-2 space-y-6">
             {/* Intro */}
             <p
-              className={`text-white/70 leading-relaxed text-base md:text-lg ${
+              className={`text-[#4a3528] dark:text-white/70 leading-relaxed text-base md:text-lg ${
                 lang === "mr" ? "font-deva" : ""
               }`}
             >
@@ -120,7 +120,7 @@ const images = [
 
             {/* P2 (hidden on mobile until click, always visible on lg) */}
             <p
-              className={`text-white/55 leading-relaxed ${
+              className={`text-[#5c4536] dark:text-white/55 leading-relaxed ${
                 lang === "mr" ? "font-deva" : ""
               } ${readMore ? "block" : "hidden"} lg:block`}
             >
@@ -130,7 +130,7 @@ const images = [
             {/* Read More button (mobile only) */}
             <button
               onClick={() => setReadMore(!readMore)}
-              className="lg:hidden text-orange-400 text-sm font-medium underline animate-blink"
+              className="lg:hidden text-orange-600 dark:text-orange-400 text-sm font-medium underline"
             >
               {readMore
                 ? lang === "mr"
@@ -172,7 +172,7 @@ const images = [
                 >
                   <span className="tag shrink-0">{item.year}</span>
                   <span
-                    className={`text-white/65 text-sm ${
+                    className={`text-[#4a3528] dark:text-white/65 text-sm ${
                       lang === "mr" ? "font-deva" : ""
                     }`}
                   >

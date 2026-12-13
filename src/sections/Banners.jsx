@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { X } from "lucide-react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
@@ -9,19 +10,13 @@ import { banners } from "../data/banners";
 ========================= */
 function BannerCard({ item, lang, onClick }) {
   const ref = useReveal();
-  const [loaded, setLoaded] = useState(false);
 
   return (
     <div
       ref={ref}
       onClick={() => onClick(item)}
-      className="reveal group relative rounded-2xl overflow-hidden aspect-video hover-lift cursor-pointer bg-gray-200"
+      className="reveal group relative rounded-2xl overflow-hidden aspect-video hover-lift cursor-pointer bg-orange-950/10 dark:bg-[#1a0a00]"
     >
-      {/* Skeleton */}
-      {!loaded && (
-        <div className="absolute inset-0 animate-pulse bg-gray-300" />
-      )}
-
       {/* Image */}
       <img
         src={item.image}
@@ -29,10 +24,7 @@ function BannerCard({ item, lang, onClick }) {
         title={item.title.en}
         loading="lazy"
         decoding="async"
-        onLoad={() => setLoaded(true)}
-        className={`w-full h-full object-cover transition duration-500 group-hover:scale-105 ${
-          loaded ? "opacity-100" : "opacity-0"
-        }`}
+        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
       />
 
       {/* Overlay */}
@@ -42,8 +34,12 @@ function BannerCard({ item, lang, onClick }) {
       <div className="absolute inset-x-0 bottom-0 p-4">
         <div className="flex items-center gap-2 mb-1">
           <div className="h-0.5 w-6 bg-orange-500" />
-          <span className="text-orange-400 text-xs uppercase tracking-wider font-medium">
-            Shiv Kamgar Sena
+          <span
+            className={`text-orange-400 font-medium ${
+              lang === "mr" ? "font-deva text-sm" : "text-xs uppercase tracking-wider"
+            }`}
+          >
+            {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
           </span>
         </div>
 
@@ -63,6 +59,15 @@ function BannerCard({ item, lang, onClick }) {
    Image Modal Component
 ========================= */
 function ImageModal({ selected, onClose }) {
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected, onClose]);
+
   if (!selected) return null;
 
   return (
@@ -70,13 +75,21 @@ function ImageModal({ selected, onClose }) {
       className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
+      <button
+        aria-label="Close image"
+        onClick={onClose}
+        className="absolute top-4 right-4 text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors"
+      >
+        <X size={20} />
+      </button>
       <img
         src={selected.image}
         alt={`Yogesh Phalke - ${selected.title.en}`}
         title={selected.title.en}
         loading="eager"
         decoding="async"
-        className="max-w-full max-h-full rounded-lg shadow-lg"
+        className="max-w-full max-h-[85vh] rounded-lg shadow-lg object-contain"
+        onClick={(e) => e.stopPropagation()}
       />
     </div>
   );

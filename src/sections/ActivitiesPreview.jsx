@@ -3,55 +3,7 @@ import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
 
-import { works } from "../data/works";
 import { banners } from "../data/banners";
-
-/* =========================
-   SOCIAL WORK CARD
-========================= */
-function WorkCard({ item, lang }) {
-  const ref = useReveal();
-
-  return (
-    <div
-      ref={ref}
-      className="reveal glass rounded-2xl overflow-hidden hover-lift group"
-    >
-      <div className="relative overflow-hidden h-52">
-        <img
-          src={item.image}
-          alt={item.title.en}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-        <span className="absolute top-3 left-3 tag">
-          {item.tag[lang] || item.tag.en}
-        </span>
-      </div>
-
-      <div className="p-5">
-        <h3
-          className={`font-display font-bold text-white text-lg mb-2 ${
-            lang === "mr" ? "font-deva" : ""
-          }`}
-        >
-          {item.title[lang] || item.title.en}
-        </h3>
-
-        <p
-          className={`text-white/50 text-sm leading-relaxed ${
-            lang === "mr" ? "font-deva" : ""
-          }`}
-        >
-          {item.caption[lang] || item.caption.en}
-        </p>
-      </div>
-    </div>
-  );
-}
 
 /* =========================
    CAMPAIGN CARD
@@ -67,7 +19,7 @@ function BannerCard({ item, lang }) {
       <img
         src={item.image}
         alt={item.title.en}
-        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
       />
 
@@ -77,8 +29,12 @@ function BannerCard({ item, lang }) {
         <div className="flex items-center gap-2 mb-1">
           <div className="h-0.5 w-6 bg-orange-500" />
 
-          <span className="text-orange-400 text-xs uppercase tracking-wider font-medium">
-            Shiv Kamgar Sena
+          <span
+            className={`text-orange-400 font-medium ${
+              lang === "mr" ? "font-deva text-sm" : "text-xs uppercase tracking-wider"
+            }`}
+          >
+            {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
           </span>
         </div>
 
@@ -136,13 +92,13 @@ export default function ActivitiesPreview() {
         ========================= */}
          <div>
            <div className="flex items-center justify-between mb-8">
-             <h2 className="text-3xl font-display font-bold text-white relative inline-block">
+             <h2 className="text-3xl font-display font-bold text-[#1c0f07] dark:text-white relative inline-block">
                {t.nav.banners}
                <span className="absolute -bottom-2 left-0 w-14 h-[3px] bg-orange-500 rounded-full" />
              </h2>
              <Link
                to="/campaigns"
-               className="px-3 py-1.5 rounded-full border border-orange-500/40 text-orange-300 text-sm font-semibold hover:bg-orange-500/10 animate-blink"
+               className="px-3 py-1.5 rounded-full border border-orange-500/40 text-orange-700 dark:text-orange-300 text-sm font-semibold hover:bg-orange-500/10 transition-colors"
              >
                {t.btn.seeMore}
              </Link>

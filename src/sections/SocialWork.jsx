@@ -13,15 +13,16 @@ function WorkCard({ item, lang }) {
           alt={item.title.en}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <span className="absolute top-3 left-3 tag">{item.tag[lang] || item.tag.en}</span>
       </div>
       <div className="p-5">
-        <h3 className={`font-display font-bold text-white text-lg mb-2 ${lang === 'mr' ? 'font-deva' : ''}`}>
+        <h3 className={`font-display font-bold text-[#1c0f07] dark:text-white text-lg mb-2 ${lang === 'mr' ? 'font-deva' : ''}`}>
           {item.title[lang] || item.title.en}
         </h3>
-        <p className={`text-white/50 text-sm leading-relaxed ${lang === 'mr' ? 'font-deva' : ''}`}>
+        <p className={`text-[#5c4536] dark:text-white/50 text-sm leading-relaxed ${lang === 'mr' ? 'font-deva' : ''}`}>
           {item.caption[lang] || item.caption.en}
         </p>
       </div>
