@@ -1,77 +1,19 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ReelCard, ReelsModal } from "./Videos";
+import { PressCard, PressModal } from "./Press";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
-import { useReveal } from "../components/useReveal";
 
 import { videos } from "../data/videos";
 import { pressNotes } from "../data/press";
 
-import { Calendar, Newspaper } from "lucide-react";
-
-/* =========================
-   PRESS CARD
-========================= */
-function PressCard({ note, lang }) {
-  const ref = useReveal();
-
-  return (
-    <div
-      ref={ref}
-      className="reveal glass rounded-2xl overflow-hidden hover-lift border-l-2 border-orange-600"
-    >
-      <div className="h-40 w-full overflow-hidden">
-        <img
-          src={note.image}
-          alt={note.title.en}
-          decoding="async"
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-        />
-      </div>
-
-      <div className="p-4">
-        <div className="flex items-center mb-2 gap-2">
-          <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400 min-w-0 flex-1">
-            <Newspaper size={14} />
-
-            <span className="text-xs font-semibold truncate">
-              {note.source}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1 text-[#7c6557] dark:text-white/40 text-xs whitespace-nowrap">
-            <Calendar size={11} />
-            <span>{note.date}</span>
-          </div>
-        </div>
-
-        <h3
-          className={`text-[#1c0f07] dark:text-white font-semibold text-sm mb-1 ${
-            lang === "mr" ? "font-deva" : ""
-          }`}
-        >
-          {note.title[lang] || note.title.en}
-        </h3>
-
-        <p
-          className={`text-[#5c4536] dark:text-white/50 text-xs ${
-            lang === "mr" ? "font-deva" : ""
-          }`}
-        >
-          {note.desc[lang] || note.desc.en}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/* =========================
-   MAIN COMPONENT
-========================= */
 export default function MediaPreview() {
   const { t, lang } = useLang();
+  const [activePressIdx, setActivePressIdx] = useState(null);
   const [activeReelIdx, setActiveReelIdx] = useState(null);
+
+  const previewPress = useMemo(() => pressNotes.slice(0, 4), []);
   const previewVideos = useMemo(
     () => videos.slice().reverse().slice(0, 4),
     [],
@@ -99,9 +41,15 @@ export default function MediaPreview() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {pressNotes.slice(0, 4).map((note) => (
-              <PressCard key={note.id} note={note} lang={lang} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start lg:items-stretch gap-6">
+            {previewPress.map((note, idx) => (
+              <PressCard
+                key={note.id}
+                note={note}
+                lang={lang}
+                eagerImage
+                onOpen={() => setActivePressIdx(idx)}
+              />
             ))}
           </div>
         </div>
@@ -136,6 +84,14 @@ export default function MediaPreview() {
           </div>
         </div>
       </div>
+
+      <PressModal
+        notes={previewPress}
+        activeIndex={activePressIdx}
+        lang={lang}
+        onClose={() => setActivePressIdx(null)}
+        onChangeIndex={setActivePressIdx}
+      />
 
       <ReelsModal
         videos={previewVideos}

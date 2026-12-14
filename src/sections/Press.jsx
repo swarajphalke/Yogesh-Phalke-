@@ -3,55 +3,77 @@ import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
 import { pressNotes } from "../data/press";
-import { Newspaper, Calendar, X } from "lucide-react";
+import {
+  Newspaper,
+  Calendar,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+} from "lucide-react";
 
-function PressCard({ note, lang, onOpen }) {
+export function PressCard({ note, lang, onOpen, eagerImage = false }) {
   const ref = useReveal();
 
   return (
     <div
       ref={ref}
-      onClick={() => onOpen(note)}
-      className="reveal glass rounded-2xl overflow-hidden hover-lift border-l-2 border-orange-600 cursor-pointer"
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="reveal group glass rounded-2xl overflow-hidden hover-lift border-l-2 border-orange-600 cursor-pointer flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-orange-500"
     >
       {/* IMAGE */}
-      <div className="h-40 w-full overflow-hidden">
+      <div className="relative w-full lg:h-44 overflow-hidden bg-orange-950/10 dark:bg-black/30 shrink-0">
         <img
           src={note.image}
           alt={note.title?.[lang] ?? note.title?.en ?? "Press clipping"}
           title={note.title?.[lang] ?? note.title?.en}
-          loading="lazy"
+          loading={eagerImage ? "eager" : "lazy"}
           decoding="async"
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+          className="w-full h-auto lg:h-full lg:object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
         />
+        <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <ZoomIn size={15} />
+        </div>
       </div>
 
       {/* CONTENT */}
-      <div className="p-4">
+      <div className="p-4 flex-1 flex flex-col">
         <div className="flex items-center mb-2 gap-2">
           {/* LEFT (Source) */}
-          <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400 min-w-0 flex-1">
-            <Newspaper size={14} />
+          <div className="flex items-center gap-1.5 text-orange-600 dark:text-orange-400 min-w-0 flex-1">
+            <Newspaper size={14} className="shrink-0" />
             <span className="text-xs font-semibold truncate">
               {note.source}
             </span>
           </div>
 
           {/* RIGHT (Date) */}
-          <div className="flex items-center gap-1 text-[#7c6557] dark:text-white/40 text-xs whitespace-nowrap">
+          <div className="flex items-center gap-1 text-[#7c6557] dark:text-white/45 text-xs whitespace-nowrap">
             <Calendar size={11} />
             <span>{note.date}</span>
           </div>
         </div>
 
         <h3
-          className={`text-[#1c0f07] dark:text-white font-semibold text-sm mb-1 ${lang === "mr" ? "font-deva" : ""}`}
+          className={`text-[#1c0f07] dark:text-white font-semibold text-sm lg:line-clamp-2 pt-0.5 mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors ${
+            lang === "mr" ? "font-deva leading-[1.7]" : "leading-relaxed"
+          }`}
         >
           {note.title[lang] || note.title.en}
         </h3>
 
         <p
-          className={`text-[#5c4536] dark:text-white/50 text-xs ${lang === "mr" ? "font-deva" : ""}`}
+          className={`text-[#5c4536] dark:text-white/55 text-xs lg:line-clamp-3 leading-relaxed ${
+            lang === "mr" ? "font-deva" : ""
+          }`}
         >
           {note.desc[lang] || note.desc.en}
         </p>
@@ -60,67 +82,163 @@ function PressCard({ note, lang, onOpen }) {
   );
 }
 
-export default function Press() {
-  const { t, lang } = useLang();
-const [selectedNote, setSelectedNote] = useState(null);
+export function PressModal({
+  notes,
+  activeIndex,
+  lang,
+  onClose,
+  onChangeIndex,
+}) {
+  const isOpen =
+    activeIndex !== null && activeIndex >= 0 && activeIndex < notes.length;
 
   useEffect(() => {
-    if (!selectedNote) return;
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedNote(null);
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") {
+        onChangeIndex((activeIndex - 1 + notes.length) % notes.length);
+      } else if (e.key === "ArrowRight") {
+        onChangeIndex((activeIndex + 1) % notes.length);
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedNote]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, activeIndex, notes.length, onClose, onChangeIndex]);
+
+  if (!isOpen) return null;
+
+  const note = notes[activeIndex];
+  const prev = () => onChangeIndex((activeIndex - 1 + notes.length) % notes.length);
+  const next = () => onChangeIndex((activeIndex + 1) % notes.length);
+
+  return (
+    <div
+      className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6"
+      onClick={onClose}
+    >
+      {/* CLOSE BUTTON */}
+      <button
+        type="button"
+        aria-label="Close image"
+        onClick={onClose}
+        className="absolute top-4 right-4 z-50 text-white bg-white/10 hover:bg-orange-500/30 border border-white/15 p-2 rounded-full transition-colors"
+      >
+        <X size={20} />
+      </button>
+
+      {/* COUNTER */}
+      <div className="absolute top-5 left-1/2 -translate-x-1/2 z-50 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-medium tabular-nums">
+        {activeIndex + 1} / {notes.length}
+      </div>
+
+      {/* PREV */}
+      {notes.length > 1 && (
+        <button
+          type="button"
+          aria-label="Previous press clipping"
+          onClick={(e) => {
+            e.stopPropagation();
+            prev();
+          }}
+          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full bg-white/15 hover:bg-orange-500 border border-white/20 flex items-center justify-center text-white transition-colors"
+        >
+          <ChevronLeft size={20} />
+        </button>
+      )}
+
+      {/* READER CARD */}
+      <div
+        className="relative max-w-4xl w-full max-h-[88vh] flex flex-col items-center gap-3"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <img
+          src={note.image}
+          alt={note.title?.[lang] ?? note.title?.en ?? "Press clipping"}
+          title={note.title?.[lang] ?? note.title?.en}
+          loading="eager"
+          decoding="async"
+          className="max-w-full max-h-[66vh] rounded-2xl object-contain shadow-2xl border border-white/10"
+        />
+
+        <div className="w-full max-w-2xl bg-[#160800]/90 border border-orange-500/25 rounded-2xl px-4 py-3 text-center">
+          <div className="flex items-center justify-center gap-3 text-xs mb-1">
+            <span className="text-orange-400 font-semibold">{note.source}</span>
+            <span className="text-white/30">•</span>
+            <span className="text-white/60">{note.date}</span>
+          </div>
+          <h3
+            className={`text-white font-semibold text-sm sm:text-base mb-1 ${
+              lang === "mr" ? "font-deva" : ""
+            }`}
+          >
+            {note.title[lang] || note.title.en}
+          </h3>
+          <p
+            className={`text-white/65 text-xs sm:text-sm ${
+              lang === "mr" ? "font-deva" : ""
+            }`}
+          >
+            {note.desc[lang] || note.desc.en}
+          </p>
+        </div>
+      </div>
+
+      {/* NEXT */}
+      {notes.length > 1 && (
+        <button
+          type="button"
+          aria-label="Next press clipping"
+          onClick={(e) => {
+            e.stopPropagation();
+            next();
+          }}
+          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full bg-white/15 hover:bg-orange-500 border border-white/20 flex items-center justify-center text-white transition-colors"
+        >
+          <ChevronRight size={20} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default function Press() {
+  const { t, lang } = useLang();
+  const [activeIndex, setActiveIndex] = useState(null);
+
   return (
     <section id="press" className="py-20 md:py-28 pattern-bg">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader heading={t.press.heading} sub={t.press.sub} />
 
-        {/* GRID */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {pressNotes.map((note) => (
+        {/* CLEAN 4-COLUMN GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start lg:items-stretch gap-6">
+          {pressNotes.map((note, idx) => (
             <PressCard
               key={note.id}
               note={note}
               lang={lang}
-              onOpen={setSelectedNote}
+              onOpen={() => setActiveIndex(idx)}
             />
           ))}
         </div>
       </div>
 
-      {/* MODAL */}
-      {selectedNote && (
-        <div
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedNote(null)}
-        >
-          {/* CLOSE BUTTON */}
-          <button
-            aria-label="Close image"
-            onClick={() => setSelectedNote(null)}
-            className="absolute top-4 right-4 text-white bg-white/10 hover:bg-white/20 p-2 rounded-full"
-          >
-            <X size={20} />
-          </button>
-
-          {/* IMAGE */}
-          <img
-            src={selectedNote.image}
-            alt={
-              selectedNote.title?.[lang] ??
-              selectedNote.title?.en ??
-              "Press clipping"
-            }
-            title={selectedNote.title?.[lang] ?? selectedNote.title?.en}
-            loading="eager"
-            decoding="async"
-            className="max-w-full max-h-[85vh] rounded-xl object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+      <PressModal
+        notes={pressNotes}
+        activeIndex={activeIndex}
+        lang={lang}
+        onClose={() => setActiveIndex(null)}
+        onChangeIndex={setActiveIndex}
+      />
     </section>
   );
 }
