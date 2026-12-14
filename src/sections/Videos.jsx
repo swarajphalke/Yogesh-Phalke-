@@ -1,532 +1,202 @@
-import { Play, Pause, Volume2, VolumeX } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import {
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
 import { videos } from "../data/videos";
 
-let currentlyPlayingVideo = null;
-// let currentlySetThumbnail = null;
-// ─── MOBILE REEL CARD ────────────────────────────────────────────────────────
-// Hover preview on enter/leave, expand on play, content returns on pause
+function formatTime(secs) {
+  if (!secs || isNaN(secs)) return "0:00";
+  const m = Math.floor(secs / 60);
+  const s = Math.floor(secs % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${m}:${s}`;
+}
 
-function MobileReelCard({ video, lang }) {
-  const ref = useReveal();
+// ─── MODAL VIDEO PLAYER ───────────────────────────────────────────────────────
+
+function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
   const videoRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  const [showThumbnail, setShowThumbnail] = useState(true); // ← NEW
 
-  // SYNC PROGRESS
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const el = videoRef.current;
+    if (!el) return;
+
+    el.muted = isMuted;
+    el.play().catch(() => {
+      setIsPlaying(false);
+    });
+  }, [isMuted]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
 
     const handleTimeUpdate = () => {
-      setCurrentTime(video.currentTime);
-      setProgress((video.currentTime / video.duration) * 100 || 0);
+      setCurrentTime(el.currentTime);
+      setProgress((el.currentTime / el.duration) * 100 || 0);
     };
+    const handleLoadedMetadata = () => setDuration(el.duration);
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
 
-    const handleLoadedMetadata = () => {
-      setDuration(video.duration);
-    };
-
-    video.addEventListener("timeupdate", handleTimeUpdate);
-    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    el.addEventListener("timeupdate", handleTimeUpdate);
+    el.addEventListener("loadedmetadata", handleLoadedMetadata);
+    el.addEventListener("play", handlePlay);
+    el.addEventListener("pause", handlePause);
 
     return () => {
-      video.removeEventListener("timeupdate", handleTimeUpdate);
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      el.removeEventListener("timeupdate", handleTimeUpdate);
+      el.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      el.removeEventListener("play", handlePlay);
+      el.removeEventListener("pause", handlePause);
     };
   }, []);
 
-  // ── External pause listener ── ← NEW
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleExternalPause = () => {
-      video.pause();
-      video.currentTime = 0;
-      setIsPlaying(false);
-      setIsExpanded(false);
-      setCurrentTime(0);
-      setProgress(0);
-      setShowThumbnail(true); // ← Restore thumbnail
-    };
-
-    video.addEventListener("externalpause", handleExternalPause);
-    return () =>
-      video.removeEventListener("externalpause", handleExternalPause);
-  }, []);
-
-  const formatTime = (secs) => {
-    if (!secs || isNaN(secs)) return "0:00";
-    const m = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60)
-      .toString()
-      .padStart(2, "0");
-    return `${m}:${s}`;
-  };
-
-  const handleSeek = (e) => {
-    if (!videoRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const ratio = x / rect.width;
-    videoRef.current.currentTime = ratio * videoRef.current.duration;
-  };
-
-  const toggleMute = (e) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-    videoRef.current.muted = !videoRef.current.muted;
-    setIsMuted(videoRef.current.muted);
-  };
-
-  const toggleVideo = async (e) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-
-    // Notify previous card — playing OR manually paused
-    if (currentlyPlayingVideo && currentlyPlayingVideo !== videoRef.current) {
-      currentlyPlayingVideo.dispatchEvent(new Event("externalpause")); // ← CHANGED
-    }
-
-    if (videoRef.current.paused) {
-      videoRef.current.muted = false;
-      setIsMuted(false);
-      try {
-        if (!videoRef.current.getAttribute("src")) {
-          videoRef.current.src = video.video;
-        }
-        setShowThumbnail(false); // ← NEW: hide thumbnail before playing
-        await videoRef.current.play();
-        currentlyPlayingVideo = videoRef.current;
-        setIsExpanded(true);
-        setIsPlaying(true);
-      } catch (err) {
-        console.error("Playback error:", err);
-        setShowThumbnail(true); // ← NEW: restore if play fails
-      }
+  const togglePlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
     } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-      // ✅ Do NOT set currentlyPlayingVideo = null — stays tracked for next card
+      el.pause();
     }
-  };
-
-  return (
-    <div
-      ref={ref}
-      className="reveal group relative overflow-hidden rounded-3xl border border-orange-500/20 dark:border-orange-500/5 bg-[#fdf8f3] dark:bg-[#120500] shadow-lg shadow-orange-950/10 dark:shadow-none transition-all duration-700 outline-none focus:outline-none focus-within:outline-none"
-    >
-      {/* VIDEO */}
-      <div
-        className={`relative overflow-hidden transition-all duration-700 ease-in-out ${
-          isExpanded ? "h-[710px]" : "h-[520px]"
-        }`}
-      >
-        {/* THUMBNAIL — ← NEW */}
-        {showThumbnail && (
-          <img
-            src={video.thumbnailMob}
-            alt={video.title?.en || "Video thumbnail"}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover z-10"
-          />
-        )}
-
-        <video
-          ref={videoRef}
-          poster={video.thumbnail}
-          loop
-          playsInline
-          preload="none"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          className="w-full h-full object-cover"
-        />
-
-        {/* OVERLAY */}
-        <div
-          className={`absolute inset-0 z-20 bg-gradient-to-t from-[#fdf8f3]/55 via-transparent to-transparent dark:from-black dark:via-black/20 dark:to-black/10 transition-opacity duration-500 ${isPlaying ? "opacity-0" : "opacity-100"}`}
-        />
-
-        {/* CONTENT OVERLAY — hidden when playing */}
-        <div
-          className={`absolute bottom-0 left-0 w-full p-5 z-30 transition-all duration-500 ${
-            isPlaying
-              ? "opacity-0 pointer-events-none translate-y-4"
-              : "opacity-100 translate-y-0"
-          }`}
-        >
-          <div className="bg-[#fdf8f3]/95 dark:bg-black/65 border border-orange-500/25 dark:border-white/10 rounded-2xl p-4 shadow-lg">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p
-                  className={`text-orange-600 dark:text-orange-400 mb-2 ${
-                    lang === "mr" ? "font-deva text-sm" : "text-[11px] uppercase tracking-[0.25em]"
-                  }`}
-                >
-                  {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
-                </p>
-                <h3
-                  className={`text-[#1c0f07] dark:text-white text-sm md:text-base font-semibold leading-relaxed ${
-                    lang === "mr" ? "font-deva" : ""
-                  }`}
-                >
-                  {video.title[lang] || video.title.en}
-                </h3>
-              </div>
-
-              <button
-                onClick={toggleVideo}
-                className="min-w-[58px] h-[58px] rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center transition duration-500"
-              >
-                <Play
-                  size={22}
-                  className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400 ml-1"
-                />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* VIDEO CONTROLS BAR */}
-      <div
-        className={`transition-all duration-500 overflow-hidden ${
-          isPlaying ? "max-h-[80px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="bg-[#fdf8f3] dark:bg-[#0d0300] border-t border-orange-500/20 dark:border-orange-500/10 px-4 py-3 flex items-center gap-3">
-          {/* PAUSE BUTTON */}
-          <button
-            onClick={toggleVideo}
-            className="min-w-[36px] h-[36px] rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center hover:scale-110 transition duration-300"
-          >
-            {isPlaying ? (
-              <Pause size={16} className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400" />
-            ) : (
-              <Play
-                size={16}
-                className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400 ml-0.5"
-              />
-            )}
-          </button>
-
-          {/* CURRENT TIME */}
-          <span className="text-[#5c4536] dark:text-white/50 text-xs w-8 shrink-0">
-            {formatTime(currentTime)}
-          </span>
-
-          {/* SEEK BAR */}
-          <div
-            className="flex-1 h-1.5 bg-orange-950/15 dark:bg-white/10 rounded-full cursor-pointer relative group/seek"
-            onClick={handleSeek}
-          >
-            <div
-              className="h-full bg-orange-500 rounded-full transition-all duration-100 relative"
-              style={{ width: `${progress}%` }}
-            >
-              {/* SCRUBBER DOT */}
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-orange-500 dark:bg-orange-400 rounded-full shadow-lg opacity-0 group-hover/seek:opacity-100 transition duration-200" />
-            </div>
-          </div>
-
-          {/* DURATION */}
-          <span className="text-[#5c4536] dark:text-white/50 text-xs w-8 shrink-0 text-right">
-            {formatTime(duration)}
-          </span>
-
-          {/* MUTE BUTTON */}
-          <button
-            onClick={toggleMute}
-            className="min-w-[36px] h-[36px] rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center hover:scale-110 transition duration-300"
-          >
-            {isMuted ? (
-              <VolumeX size={16} className="text-orange-600 dark:text-orange-400" />
-            ) : (
-              <Volume2 size={16} className="text-orange-600 dark:text-orange-400" />
-            )}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── DESKTOP REEL CARD ────────────────────────────────────────────────────────
-// Fixed height, hover preview, content hides on play, returns when new video starts
-
-function DesktopReelCard({ video, lang }) {
-  const ref = useReveal();
-  const videoRef = useRef(null);
-
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [showThumbnail, setShowThumbnail] = useState(true);
-
-  // ── Time update & metadata ──
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleTimeUpdate = () => {
-      setCurrentTime(video.currentTime);
-      setProgress((video.currentTime / video.duration) * 100 || 0);
-    };
-
-    const handleLoadedMetadata = () => {
-      setDuration(video.duration);
-    };
-
-    video.addEventListener("timeupdate", handleTimeUpdate);
-    video.addEventListener("loadedmetadata", handleLoadedMetadata);
-
-    return () => {
-      video.removeEventListener("timeupdate", handleTimeUpdate);
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
-    };
-  }, []);
-
-  // ── External pause listener (fired when another card starts playing) ──
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleExternalPause = () => {
-      video.pause();
-      video.currentTime = 0;
-      setIsPlaying(false);
-      setCurrentTime(0);
-      setProgress(0);
-      setShowThumbnail(true); // ← Always restore thumbnail
-    };
-
-    video.addEventListener("externalpause", handleExternalPause);
-    return () =>
-      video.removeEventListener("externalpause", handleExternalPause);
-  }, []);
-
-  // ── Helpers ──
-  const formatTime = (secs) => {
-    if (!secs || isNaN(secs)) return "0:00";
-    const m = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60)
-      .toString()
-      .padStart(2, "0");
-    return `${m}:${s}`;
   };
 
   const handleSeek = (e) => {
-    if (!videoRef.current) return;
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el || !el.duration) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = (e.clientX - rect.left) / rect.width;
-    videoRef.current.currentTime = ratio * videoRef.current.duration;
-  };
-
-  const toggleMute = (e) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-    videoRef.current.muted = !videoRef.current.muted;
-    setIsMuted(videoRef.current.muted);
-  };
-
-  // ── Play / Pause ──
-  const toggleVideo = async (e) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-
-    // --- PLAY ---
-    if (videoRef.current.paused) {
-      // Notify the previous card — whether it was playing OR manually paused
-      // KEY FIX: we no longer set currentlyPlayingVideo = null on manual pause,
-      // so this always fires correctly
-      if (currentlyPlayingVideo && currentlyPlayingVideo !== videoRef.current) {
-        currentlyPlayingVideo.dispatchEvent(new Event("externalpause"));
-      }
-
-      try {
-        if (!videoRef.current.getAttribute("src")) {
-          videoRef.current.src = video.video;
-        }
-        setShowThumbnail(false);
-        videoRef.current.muted = false;
-        setIsMuted(false);
-        await videoRef.current.play();
-        currentlyPlayingVideo = videoRef.current; // Track this video
-        setIsPlaying(true);
-      } catch (err) {
-        console.error("Video playback failed:", err);
-        setShowThumbnail(true);
-      }
-    }
-
-    // --- MANUAL PAUSE — keep current frame visible ---
-    else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-      // ✅ Do NOT set currentlyPlayingVideo = null here
-      // This card stays tracked so the next card can still notify it
-    }
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    el.currentTime = ratio * el.duration;
   };
 
   return (
     <div
-      ref={ref}
-      className="reveal group relative overflow-hidden rounded-2xl border border-orange-500/20 dark:border-orange-500/5 bg-[#fdf8f3] dark:bg-[#120500] shadow-lg shadow-orange-950/10 dark:shadow-none transition-all duration-700 hover:-translate-y-1"
+      className="group/player relative inline-flex items-center justify-center bg-black select-none cursor-pointer rounded-3xl overflow-hidden"
+      onClick={togglePlay}
     >
-      <div className="relative overflow-hidden h-[500px]">
-        {/* THUMBNAIL — rendered as <img> so it's always reliable */}
-        {showThumbnail && (
-          <img
-            src={video.thumbnailPc}
-            alt={video.title?.en || "Video thumbnail"}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover z-10"
-          />
-        )}
+      <video
+        ref={videoRef}
+        src={video.video}
+        poster={video.thumbnail}
+        loop
+        playsInline
+        preload="auto"
+        className="max-h-[84vh] max-w-[92vw] sm:max-w-[440px] w-auto h-auto block rounded-3xl"
+      />
 
-        {/* VIDEO */}
-        <video
-          ref={videoRef}
-          poster={video.thumbnail}
-          loop
-          playsInline
-          preload="none"
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-          className="w-full h-full object-cover"
-        />
+      {/* Top & bottom gradient (shown on hover or when paused) */}
+      <div
+        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35 pointer-events-none transition-opacity duration-300 ${
+          isPlaying ? "opacity-0 group-hover/player:opacity-100" : "opacity-100"
+        }`}
+      />
 
-        {/* OVERLAY */}
+      {/* Center pause indicator */}
+      {!isPlaying && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-16 h-16 rounded-full bg-orange-500/90 text-white flex items-center justify-center shadow-2xl shadow-orange-600/40">
+            <Play size={26} className="fill-white ml-1" />
+          </div>
+        </div>
+      )}
+
+      {/* Slim bottom progress bar when not hovering */}
+      <div
+        className={`absolute bottom-0 inset-x-0 h-1 bg-white/15 z-10 pointer-events-none transition-opacity duration-300 ${
+          isPlaying ? "opacity-100 group-hover/player:opacity-0" : "opacity-0"
+        }`}
+      >
         <div
-          className={`absolute inset-0 z-20 bg-gradient-to-t from-[#fdf8f3]/55 via-transparent to-transparent dark:from-black dark:via-black/20 dark:to-black/10 transition-opacity duration-500 ${
-            isPlaying ? "opacity-0" : "opacity-100"
-          }`}
+          className="h-full bg-orange-500 transition-all duration-100"
+          style={{ width: `${progress}%` }}
         />
+      </div>
 
-        {/* SIDE GRADIENT */}
-        <div className="absolute inset-y-0 right-0 w-[45%] z-20 bg-gradient-to-l from-[#fdf8f3]/20 dark:from-black/70 to-transparent" />
+      {/* Full bottom info & controls (shown on hover or when paused) */}
+      <div
+        className={`absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-3 z-20 transition-opacity duration-300 ${
+          isPlaying
+            ? "opacity-0 pointer-events-none group-hover/player:opacity-100 group-hover/player:pointer-events-auto"
+            : "opacity-100 pointer-events-auto"
+        }`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div>
+          <p
+            className={`text-orange-400 mb-1 ${
+              lang === "mr"
+                ? "font-deva text-xs"
+                : "text-[10px] uppercase tracking-[0.2em]"
+            }`}
+          >
+            {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
+          </p>
+          <h3
+            className={`text-white text-sm sm:text-base font-semibold leading-relaxed ${
+              lang === "mr" ? "font-deva" : ""
+            }`}
+          >
+            {video.title[lang] || video.title.en}
+          </h3>
+        </div>
 
-        {/* ORANGE GLOW */}
-        <div className="absolute inset-0 z-20 bg-orange-500/0 group-hover:bg-orange-500/5 transition duration-700" />
-
-        {/* CONTENT — title + play button */}
+        {/* Seek bar */}
         <div
-          className={`absolute bottom-0 left-0 w-full p-3 z-30 transition-all duration-500 ${
-            isPlaying
-              ? "opacity-0 pointer-events-none translate-y-4"
-              : "opacity-100 translate-y-0"
-          }`}
+          className="w-full h-1.5 bg-white/20 rounded-full cursor-pointer relative group/seek"
+          onClick={handleSeek}
         >
-          <div className="bg-[#fdf8f3]/95 dark:bg-black/65 border border-orange-500/25 dark:border-white/10 rounded-xl p-3 shadow-lg">
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p
-                  className={`text-orange-600 dark:text-orange-400 mb-1 ${
-                    lang === "mr" ? "font-deva text-xs" : "text-[9px] uppercase tracking-[0.2em]"
-                  }`}
-                >
-                  {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
-                </p>
-                <h3
-                  className={`text-[#1c0f07] dark:text-white text-[11px] font-semibold line-clamp-2 pt-1 ${
-                    lang === "mr" ? "font-deva leading-[1.75]" : "leading-normal"
-                  }`}
-                >
-                  {video.title[lang] || video.title.en}
-                </h3>
-              </div>
-
-              <button
-                onClick={toggleVideo}
-                className="shrink-0 w-10 h-10 rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center group-hover:scale-110 transition duration-500 z-40"
-              >
-                {isPlaying ? (
-                  <Pause
-                    size={15}
-                    className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400"
-                  />
-                ) : (
-                  <Play
-                    size={15}
-                    className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400 ml-0.5"
-                  />
-                )}
-              </button>
-            </div>
+          <div
+            className="h-full bg-orange-500 rounded-full relative transition-all duration-100"
+            style={{ width: `${progress}%` }}
+          >
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-orange-400 rounded-full shadow opacity-0 group-hover/seek:opacity-100 transition-opacity" />
           </div>
         </div>
 
-      </div>
-
-      {/* CONTROLS — only visible while playing */}
-      <div
-        className={`transition-all duration-500 overflow-hidden ${
-          isPlaying ? "max-h-[56px] opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="bg-[#fdf8f3] dark:bg-[#0d0300] border-t border-orange-500/20 dark:border-orange-500/10 px-2.5 py-2 flex items-center gap-1.5">
-          {/* PLAY / PAUSE */}
-          <button
-            onClick={toggleVideo}
-            className="min-w-[28px] h-[28px] rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center hover:scale-110 transition duration-300"
-          >
-            {isPlaying ? (
-              <Pause size={12} className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400" />
-            ) : (
-              <Play
-                size={12}
-                className="text-orange-600 dark:text-orange-400 fill-orange-600 dark:fill-orange-400 ml-0.5"
-              />
-            )}
-          </button>
-
-          {/* CURRENT TIME */}
-          <span className="text-[#5c4536] dark:text-white/50 text-[10px] w-7 shrink-0">
-            {formatTime(currentTime)}
-          </span>
-
-          {/* SEEK BAR */}
-          <div
-            className="flex-1 h-1 bg-orange-950/15 dark:bg-white/10 rounded-full cursor-pointer relative group/seek"
-            onClick={handleSeek}
-          >
-            <div
-              className="h-full bg-orange-500 rounded-full transition-all duration-100 relative"
-              style={{ width: `${progress}%` }}
+        {/* Controls row */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={isPlaying ? "Pause video" : "Play video"}
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-orange-500/25 border border-white/20 flex items-center justify-center text-white transition-colors"
             >
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-orange-500 dark:bg-orange-400 rounded-full shadow-lg opacity-0 group-hover/seek:opacity-100 transition duration-200" />
-            </div>
+              {isPlaying ? (
+                <Pause size={15} className="fill-white" />
+              ) : (
+                <Play size={15} className="fill-white ml-0.5" />
+              )}
+            </button>
+
+            <span className="text-white/75 text-xs tabular-nums">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </span>
           </div>
 
-          {/* DURATION */}
-          <span className="text-[#5c4536] dark:text-white/50 text-[10px] w-7 shrink-0 text-right">
-            {formatTime(duration)}
-          </span>
-
-          {/* MUTE */}
           <button
-            onClick={toggleMute}
-            className="min-w-[28px] h-[28px] rounded-full bg-orange-500/15 dark:bg-orange-500/20 border border-orange-500/35 dark:border-orange-400/30 flex items-center justify-center hover:scale-110 transition duration-300"
+            type="button"
+            onClick={onToggleMute}
+            aria-label={isMuted ? "Unmute video" : "Mute video"}
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-orange-500/25 border border-white/20 flex items-center justify-center text-white transition-colors"
           >
-            {isMuted ? (
-              <VolumeX size={12} className="text-orange-600 dark:text-orange-400" />
-            ) : (
-              <Volume2 size={12} className="text-orange-600 dark:text-orange-400" />
-            )}
+            {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
           </button>
         </div>
       </div>
@@ -534,10 +204,118 @@ function DesktopReelCard({ video, lang }) {
   );
 }
 
-// ─── REEL CARD SWITCHER ───────────────────────────────────────────────────────
-// Renders MobileReelCard on < lg, DesktopReelCard on lg+
+// ─── REELS THEATER MODAL ──────────────────────────────────────────────────────
 
-export function ReelCard({ video, lang }) {
+export function ReelsModal({
+  videos: list,
+  activeIndex,
+  lang,
+  onClose,
+  onChangeIndex,
+}) {
+  const [isMuted, setIsMuted] = useState(false);
+
+  const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < list.length;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        onChangeIndex((activeIndex - 1 + list.length) % list.length);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        onChangeIndex((activeIndex + 1) % list.length);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, activeIndex, list.length, onClose, onChangeIndex]);
+
+  if (!isOpen) return null;
+
+  const activeVideo = list[activeIndex];
+  const prev = () => onChangeIndex((activeIndex - 1 + list.length) % list.length);
+  const next = () => onChangeIndex((activeIndex + 1) % list.length);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+      onClick={onClose}
+    >
+      {/* Close button */}
+      <button
+        type="button"
+        aria-label="Close video player"
+        onClick={onClose}
+        className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-orange-500/30 border border-white/15 flex items-center justify-center text-white transition-colors"
+      >
+        <X size={20} />
+      </button>
+
+      {/* Counter */}
+      <div className="absolute top-5 left-1/2 -translate-x-1/2 z-50 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80 text-xs font-medium tabular-nums">
+        {activeIndex + 1} / {list.length}
+      </div>
+
+      {/* Previous reel */}
+      {list.length > 1 && (
+        <button
+          type="button"
+          aria-label="Previous reel"
+          onClick={(e) => {
+            e.stopPropagation();
+            prev();
+          }}
+          className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-orange-500 border border-white/20 flex items-center justify-center text-white transition-colors"
+        >
+          <ChevronLeft size={22} />
+        </button>
+      )}
+
+      {/* Theater Container (uncropped video with rounded corners on mobile & PC) */}
+      <div
+        className="relative inline-flex items-center justify-center max-w-[92vw] sm:max-w-[440px] max-h-[85vh] rounded-3xl overflow-hidden bg-black border border-orange-500/30 shadow-2xl shadow-black/80"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <ReelModalPlayer
+          key={activeVideo.id}
+          video={activeVideo}
+          lang={lang}
+          isMuted={isMuted}
+          onToggleMute={() => setIsMuted((m) => !m)}
+        />
+      </div>
+
+      {/* Next reel */}
+      {list.length > 1 && (
+        <button
+          type="button"
+          aria-label="Next reel"
+          onClick={(e) => {
+            e.stopPropagation();
+            next();
+          }}
+          className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-orange-500 border border-white/20 flex items-center justify-center text-white transition-colors"
+        >
+          <ChevronRight size={22} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+// ─── CLEAN 9:16 POSTER REEL CARD ──────────────────────────────────────────────
+
+export function ReelCard({ video, lang, onOpen }) {
+  const ref = useReveal();
   const [isDesktop, setIsDesktop] = useState(
     () => typeof window !== "undefined" && window.innerWidth >= 1024,
   );
@@ -549,10 +327,54 @@ export function ReelCard({ video, lang }) {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  return isDesktop ? (
-    <DesktopReelCard video={video} lang={lang} />
-  ) : (
-    <MobileReelCard video={video} lang={lang} />
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      className="reveal group relative w-full text-left rounded-2xl overflow-hidden bg-[#fdf8f3] dark:bg-[#120500] border border-orange-500/20 dark:border-orange-500/15 hover:border-orange-500/50 shadow-md shadow-orange-950/10 dark:shadow-none hover-lift focus:outline-none focus:ring-2 focus:ring-orange-500"
+    >
+      {/* Thumbnail */}
+      <img
+        src={isDesktop ? video.thumbnailPc : video.thumbnailMob}
+        alt={video.title?.en || "Video thumbnail"}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
+      />
+
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#fdf8f3]/70 via-black/10 to-black/25 dark:from-black/90 dark:via-black/15 dark:to-black/25 transition-opacity duration-300" />
+
+      {/* Center Play Badge */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/45 group-hover:bg-orange-500 border border-white/30 group-hover:border-orange-400 backdrop-blur-sm flex items-center justify-center text-white shadow-lg transition-all duration-300 group-hover:scale-110">
+          <Play size={20} className="fill-white ml-0.5" />
+        </div>
+      </div>
+
+      {/* Bottom Title Pill */}
+      <div className="absolute bottom-0 inset-x-0 p-2.5 sm:p-3.5 z-10">
+        <div className="bg-[#fdf8f3]/95 dark:bg-[#140700]/90 border border-orange-500/25 dark:border-white/10 rounded-xl p-2.5 sm:p-3 shadow-lg">
+          <p
+            className={`text-orange-600 dark:text-orange-400 mb-1 ${
+              lang === "mr"
+                ? "font-deva text-xs sm:text-sm"
+                : "text-[10px] uppercase tracking-[0.2em]"
+            }`}
+          >
+            {lang === "mr" ? "शिव कामगार सेना" : "Shiv Kamgar Sena"}
+          </p>
+          <h3
+            className={`text-[#1c0f07] dark:text-white text-xs sm:text-sm font-semibold line-clamp-2 pt-0.5 ${
+              lang === "mr" ? "font-deva leading-[1.7]" : "leading-snug"
+            }`}
+          >
+            {video.title[lang] || video.title.en}
+          </h3>
+        </div>
+      </div>
+    </button>
   );
 }
 
@@ -560,26 +382,33 @@ export function ReelCard({ video, lang }) {
 
 export default function Videos() {
   const { t, lang } = useLang();
+  const [activeIndex, setActiveIndex] = useState(null);
 
-  useEffect(() => {
-    return () => {
-      currentlyPlayingVideo = null;
-    };
-  }, []);
+  const orderedVideos = useMemo(() => videos.slice().reverse(), []);
 
   return (
     <section id="videos" className="py-20 md:py-28 pattern-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader heading={t.videos.heading} sub={t.videos.sub} />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mt-12">
-          {videos
-            .slice()
-            .reverse()
-            .map((video) => (
-              <ReelCard key={video.id} video={video} lang={lang} />
-            ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          {orderedVideos.map((video, idx) => (
+            <ReelCard
+              key={video.id}
+              video={video}
+              lang={lang}
+              onOpen={() => setActiveIndex(idx)}
+            />
+          ))}
         </div>
       </div>
+
+      <ReelsModal
+        videos={orderedVideos}
+        activeIndex={activeIndex}
+        lang={lang}
+        onClose={() => setActiveIndex(null)}
+        onChangeIndex={setActiveIndex}
+      />
     </section>
   );
 }

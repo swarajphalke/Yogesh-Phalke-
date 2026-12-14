@@ -1,5 +1,6 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ReelCard } from "./Videos";
+import { ReelCard, ReelsModal } from "./Videos";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
@@ -69,7 +70,12 @@ function PressCard({ note, lang }) {
    MAIN COMPONENT
 ========================= */
 export default function MediaPreview() {
-  const {t, lang } = useLang();
+  const { t, lang } = useLang();
+  const [activeReelIdx, setActiveReelIdx] = useState(null);
+  const previewVideos = useMemo(
+    () => videos.slice().reverse().slice(0, 4),
+    [],
+  );
 
   return (
     <section className="py-20 md:py-28 pattern-bg">
@@ -119,16 +125,25 @@ export default function MediaPreview() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {videos
-              .slice()
-              .reverse()
-              .slice(0, 4)
-              .map((video) => (
-                <ReelCard key={video.id} video={video} lang={lang} />
-              ))}
+            {previewVideos.map((video, idx) => (
+              <ReelCard
+                key={video.id}
+                video={video}
+                lang={lang}
+                onOpen={() => setActiveReelIdx(idx)}
+              />
+            ))}
           </div>
         </div>
       </div>
+
+      <ReelsModal
+        videos={previewVideos}
+        activeIndex={activeReelIdx}
+        lang={lang}
+        onClose={() => setActiveReelIdx(null)}
+        onChangeIndex={setActiveReelIdx}
+      />
     </section>
   );
 }
