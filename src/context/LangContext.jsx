@@ -7,9 +7,9 @@ export function LangProvider({ children }) {
   const [lang, setLang] = useState('mr')
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+      return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
 
