@@ -65,6 +65,7 @@ export const translations = {
     press: {
       heading: "Press Notes",
       sub: "Media coverage and public statements",
+      all: "All",
     },
     banners: {
       heading: "Campaigns & Banners",
@@ -154,7 +155,11 @@ export const translations = {
       heading: "व्हिडिओ गॅलरी",
       sub: "भाषणे, कार्यक्रम आणि सार्वजनिक उपक्रम",
     },
-    press: { heading: "प्रसारमाध्यम", sub: "माध्यमांमधील बातम्या व निवेदने" },
+    press: {
+      heading: "प्रसारमाध्यम",
+      sub: "माध्यमांमधील बातम्या व निवेदने",
+      all: "सर्व",
+    },
     banners: {
       heading: "मोहीम व फलक",
       sub: "राजकीय जनसंपर्क आणि पक्ष कार्यक्रम",

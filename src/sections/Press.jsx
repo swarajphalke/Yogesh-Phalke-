@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
@@ -210,18 +210,107 @@ export function PressModal({
   );
 }
 
+function getNoteYear(note) {
+  const match = note.date?.match(/\b(\d{4})\b/);
+  return match ? match[1] : "";
+}
+
 export default function Press() {
   const { t, lang } = useLang();
+  const [selectedYear, setSelectedYear] = useState("all");
   const [activeIndex, setActiveIndex] = useState(null);
+
+  const { years, counts } = useMemo(() => {
+    const yearCounts = {};
+    for (const note of pressNotes) {
+      const year = getNoteYear(note);
+      if (year) {
+        yearCounts[year] = (yearCounts[year] || 0) + 1;
+      }
+    }
+    const sortedYears = Object.keys(yearCounts).sort(
+      (a, b) => Number(b) - Number(a),
+    );
+    return { years: sortedYears, counts: yearCounts };
+  }, []);
+
+  const filteredNotes = useMemo(() => {
+    if (selectedYear === "all") return pressNotes;
+    return pressNotes.filter((note) => getNoteYear(note) === selectedYear);
+  }, [selectedYear]);
+
+  const handleSelectYear = (year) => {
+    setSelectedYear(year);
+    setActiveIndex(null);
+  };
 
   return (
     <section id="press" className="py-20 md:py-28 pattern-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader heading={t.press.heading} sub={t.press.sub} />
 
+        {/* YEAR FILTER BAR */}
+        <div
+          role="group"
+          aria-label="Filter press notes by year"
+          className="flex flex-wrap items-center justify-center gap-2.5 mb-10"
+        >
+          <button
+            type="button"
+            onClick={() => handleSelectYear("all")}
+            aria-pressed={selectedYear === "all"}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-500 flex items-center gap-1.5 ${
+              lang === "mr" ? "font-deva" : ""
+            } ${
+              selectedYear === "all"
+                ? "bg-orange-600 border-orange-600 text-white shadow-md shadow-orange-600/25"
+                : "bg-white/80 dark:bg-white/5 border-orange-500/25 dark:border-orange-500/20 text-[#5c4536] dark:text-white/70 hover:border-orange-500/60 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10"
+            }`}
+          >
+            <span>{t.press.all}</span>
+            <span
+              className={`text-xs tabular-nums ${
+                selectedYear === "all"
+                  ? "text-white/85"
+                  : "text-[#7c6557] dark:text-white/45"
+              }`}
+            >
+              ({pressNotes.length})
+            </span>
+          </button>
+
+          {years.map((year) => {
+            const isActive = selectedYear === year;
+            return (
+              <button
+                key={year}
+                type="button"
+                onClick={() => handleSelectYear(year)}
+                aria-pressed={isActive}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-500 flex items-center gap-1.5 tabular-nums ${
+                  isActive
+                    ? "bg-orange-600 border-orange-600 text-white shadow-md shadow-orange-600/25"
+                    : "bg-white/80 dark:bg-white/5 border-orange-500/25 dark:border-orange-500/20 text-[#5c4536] dark:text-white/70 hover:border-orange-500/60 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-500/10"
+                }`}
+              >
+                <span>{year}</span>
+                <span
+                  className={`text-xs tabular-nums ${
+                    isActive
+                      ? "text-white/85"
+                      : "text-[#7c6557] dark:text-white/45"
+                  }`}
+                >
+                  ({counts[year]})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* CLEAN 4-COLUMN GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start lg:items-stretch gap-6">
-          {pressNotes.map((note, idx) => (
+          {filteredNotes.map((note, idx) => (
             <PressCard
               key={note.id}
               note={note}
@@ -233,7 +322,7 @@ export default function Press() {
       </div>
 
       <PressModal
-        notes={pressNotes}
+        notes={filteredNotes}
         activeIndex={activeIndex}
         lang={lang}
         onClose={() => setActiveIndex(null)}
