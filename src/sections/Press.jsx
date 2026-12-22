@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ZoomIn,
+  Search,
 } from "lucide-react";
 
 export function PressCard({ note, lang, onOpen, eagerImage = false }) {
@@ -223,30 +224,80 @@ function getNoteYear(note) {
 
 export default function Press() {
   const { t, lang } = useLang();
+  const isMr = lang === "mr";
   const [selectedYear, setSelectedYear] = useState("all");
+  const [selectedSource, setSelectedSource] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const { years, counts } = useMemo(() => {
+  const { years, counts, sources } = useMemo(() => {
     const yearCounts = {};
+    const sourceSet = new Set();
     for (const note of pressNotes) {
       const year = getNoteYear(note);
       if (year) {
         yearCounts[year] = (yearCounts[year] || 0) + 1;
       }
+      if (note.source) sourceSet.add(note.source);
     }
     const sortedYears = Object.keys(yearCounts).sort(
       (a, b) => Number(b) - Number(a),
     );
-    return { years: sortedYears, counts: yearCounts };
+    const sortedSources = Array.from(sourceSet).sort((a, b) =>
+      a.localeCompare(b),
+    );
+    return { years: sortedYears, counts: yearCounts, sources: sortedSources };
   }, []);
 
   const filteredNotes = useMemo(() => {
-    if (selectedYear === "all") return pressNotes;
-    return pressNotes.filter((note) => getNoteYear(note) === selectedYear);
-  }, [selectedYear]);
+    const q = searchQuery.trim().toLowerCase();
+    return pressNotes.filter((note) => {
+      if (selectedYear !== "all" && getNoteYear(note) !== selectedYear) {
+        return false;
+      }
+      if (selectedSource !== "all" && note.source !== selectedSource) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        note.title?.en,
+        note.title?.mr,
+        note.desc?.en,
+        note.desc?.mr,
+        note.source,
+        note.date,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [selectedYear, selectedSource, searchQuery]);
+
+  const hasActiveFilters =
+    selectedYear !== "all" ||
+    selectedSource !== "all" ||
+    searchQuery.trim() !== "";
 
   const handleSelectYear = (year) => {
     setSelectedYear(year);
+    setActiveIndex(null);
+  };
+
+  const handleSelectSource = (e) => {
+    setSelectedSource(e.target.value);
+    setActiveIndex(null);
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setActiveIndex(null);
+  };
+
+  const clearAllFilters = () => {
+    setSelectedYear("all");
+    setSelectedSource("all");
+    setSearchQuery("");
     setActiveIndex(null);
   };
 
@@ -254,6 +305,42 @@ export default function Press() {
     <section id="press" className="py-20 md:py-28 pattern-bg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader heading={t.press.heading} sub={t.press.sub} />
+
+        {/* SEARCH & NEWSPAPER SOURCE FILTER */}
+        <div className="max-w-3xl mx-auto mb-6 flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c6557] dark:text-white/40 pointer-events-none"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={handleSearchChange}
+              placeholder={t.press.searchPlaceholder}
+              aria-label={t.press.searchPlaceholder}
+              className={`w-full pl-10 pr-4 py-2.5 rounded-full bg-white/85 dark:bg-white/5 border border-orange-500/25 dark:border-orange-500/20 text-[#1c0f07] dark:text-white text-sm placeholder-[#9c8577] dark:placeholder-white/35 focus:outline-none focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20 transition-colors ${
+                isMr ? "font-deva" : ""
+              }`}
+            />
+          </div>
+
+          <select
+            value={selectedSource}
+            onChange={handleSelectSource}
+            aria-label={t.press.allSources}
+            className={`sm:w-52 px-4 py-2.5 rounded-full bg-white dark:bg-[#1b0b04] border border-orange-500/25 dark:border-orange-500/20 text-[#4a3528] dark:text-white/85 text-sm focus:outline-none focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20 transition-colors ${
+              isMr ? "font-deva" : ""
+            }`}
+          >
+            <option value="all">{t.press.allSources}</option>
+            {sources.map((src) => (
+              <option key={src} value={src}>
+                {src}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {/* YEAR FILTER BAR */}
         <div
@@ -266,7 +353,7 @@ export default function Press() {
             onClick={() => handleSelectYear("all")}
             aria-pressed={selectedYear === "all"}
             className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-500 flex items-center gap-1.5 ${
-              lang === "mr" ? "font-deva" : ""
+              isMr ? "font-deva" : ""
             } ${
               selectedYear === "all"
                 ? "bg-orange-600 border-orange-600 text-white shadow-md shadow-orange-600/25"
@@ -312,19 +399,53 @@ export default function Press() {
               </button>
             );
           })}
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border border-orange-500/35 text-orange-700 dark:text-orange-300 hover:bg-orange-500/10 transition-colors flex items-center gap-1 ${
+                isMr ? "font-deva" : ""
+              }`}
+            >
+              <X size={13} />
+              <span>{t.press.clearFilters}</span>
+            </button>
+          )}
         </div>
 
-        {/* CLEAN 4-COLUMN GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start lg:items-stretch gap-6">
-          {filteredNotes.map((note, idx) => (
-            <PressCard
-              key={note.id}
-              note={note}
-              lang={lang}
-              onOpen={() => setActiveIndex(idx)}
-            />
-          ))}
-        </div>
+        {/* CLEAN 4-COLUMN GRID OR EMPTY STATE */}
+        {filteredNotes.length === 0 ? (
+          <div className="glass rounded-2xl p-10 text-center max-w-md mx-auto">
+            <p
+              className={`text-[#5c4536] dark:text-white/70 text-sm mb-4 ${
+                isMr ? "font-deva" : ""
+              }`}
+            >
+              {t.press.noResults}
+            </p>
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className={`px-5 py-2 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold transition-colors ${
+                isMr ? "font-deva" : ""
+              }`}
+            >
+              {t.press.clearFilters}
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start lg:items-stretch gap-6">
+            {filteredNotes.map((note, idx) => (
+              <PressCard
+                key={note.id}
+                note={note}
+                lang={lang}
+                onOpen={() => setActiveIndex(idx)}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <PressModal

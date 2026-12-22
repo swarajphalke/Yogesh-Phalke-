@@ -34,7 +34,7 @@ export default function SEO({
     "@type": "WebSite",
     name: "Yogesh Phalke",
     url: WEBSITE_URL,
-    inLanguage: "en-IN",
+    inLanguage: ["mr-IN", "en-IN"],
   };
 
   return (
@@ -52,7 +52,8 @@ export default function SEO({
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
       <meta property="og:site_name" content="Yogesh Phalke" />
-      <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale" content="mr_IN" />
+      <meta property="og:locale:alternate" content="en_IN" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />

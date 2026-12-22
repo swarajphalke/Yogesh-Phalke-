@@ -20,7 +20,7 @@ function BannerCard({ item, lang }) {
       <ShimmerImage
         bare
         src={item.image}
-        alt={item.title.en}
+        alt={item.title[lang] || item.title.en}
         decoding="async"
         className="w-full h-full object-cover group-hover:scale-105"
       />

@@ -22,8 +22,8 @@ function BannerCard({ item, lang, onClick }) {
       <ShimmerImage
         bare
         src={item.image}
-        alt={`Yogesh Phalke - ${item.title.en}`}
-        title={item.title.en}
+        alt={`Yogesh Phalke - ${item.title[lang] || item.title.en}`}
+        title={item.title[lang] || item.title.en}
         loading="lazy"
         decoding="async"
         className="w-full h-full object-cover group-hover:scale-105"
@@ -60,7 +60,7 @@ function BannerCard({ item, lang, onClick }) {
 /* =========================
    Image Modal Component
 ========================= */
-function ImageModal({ selected, onClose }) {
+function ImageModal({ selected, lang, onClose }) {
   useEffect(() => {
     if (!selected) return;
     const onKeyDown = (e) => {
@@ -87,8 +87,8 @@ function ImageModal({ selected, onClose }) {
       <div onClick={(e) => e.stopPropagation()}>
         <ShimmerImage
           src={selected.image}
-          alt={`Yogesh Phalke - ${selected.title.en}`}
-          title={selected.title.en}
+          alt={`Yogesh Phalke - ${selected.title[lang] || selected.title.en}`}
+          title={selected.title[lang] || selected.title.en}
           loading="eager"
           decoding="async"
           wrapperClassName="inline-flex items-center justify-center max-w-full rounded-lg overflow-hidden"
@@ -121,7 +121,7 @@ export default function Banners() {
       </div>
 
       {/* Modal */}
-      <ImageModal selected={selected} onClose={() => setSelected(null)} />
+      <ImageModal selected={selected} lang={lang} onClose={() => setSelected(null)} />
     </section>
   );
 }

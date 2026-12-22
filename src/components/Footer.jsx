@@ -12,6 +12,7 @@ export default function Footer() {
     { name: "press", path: "/press" },
     { name: "banners", path: "/campaigns" },
     { name: "videos", path: "/videos" },
+    { name: "contact", path: "/contact" },
    ];
 
   const socials = [
@@ -40,7 +41,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/images/icon/logo.png"
-                alt="Shisvena Official Logo"
+                alt="Shiv Sena Official Logo"
                 className="w-11 h-11 object-cover rounded-full shadow-lg border border-orange-500/20"
               />
               <div>

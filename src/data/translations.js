@@ -67,6 +67,10 @@ export const translations = {
       heading: "Press Notes",
       sub: "Media coverage and public statements",
       all: "All",
+      searchPlaceholder: "Search headlines, topics, or newspaper...",
+      allSources: "All Newspapers",
+      clearFilters: "Clear Filters",
+      noResults: "No press notes match your selected filters.",
     },
     workers: {
       heading: "Workers' Welfare Desk",
@@ -123,7 +127,7 @@ export const translations = {
       phone: "Phone",
       email: "Email",
       address: "Address",
-      addressVal: "Shiv Kamgar Sena Office, Wai, Satara, Maharashtra - 415001",
+      addressVal: "Shiv Kamgar Sena Office, Wai, Satara, Maharashtra - 412803",
     },
     footer: {
       rights: "© 2026 Yogesh Phalke. All Rights Reserved.",
@@ -194,6 +198,10 @@ export const translations = {
       heading: "प्रसारमाध्यम",
       sub: "माध्यमांमधील बातम्या व निवेदने",
       all: "सर्व",
+      searchPlaceholder: "बातमी, विषय किंवा वृत्तपत्र शोधा...",
+      allSources: "सर्व वृत्तपत्रे",
+      clearFilters: "फिल्टर काढा",
+      noResults: "निवडलेल्या फिल्टरनुसार कोणतीही बातमी सापडली नाही.",
     },
     workers: {
       heading: "कामगार कल्याण व मदत कक्ष",
@@ -251,7 +259,7 @@ export const translations = {
       phone: "दूरध्वनी",
       email: "ईमेल",
       address: "पत्ता",
-      addressVal: "शिव कामगार सेना कार्यालय, वाई, सातारा, महाराष्ट्र - ४१५००१",
+      addressVal: "शिव कामगार सेना कार्यालय, वाई, सातारा, महाराष्ट्र - ४१२८०३",
     },
     footer: {
       rights: "© २०२६ योगेश फाळके. सर्व हक्क राखीव.",

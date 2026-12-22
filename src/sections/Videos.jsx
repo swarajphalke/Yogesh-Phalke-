@@ -338,7 +338,7 @@ export function ReelCard({ video, lang, onOpen }) {
       {/* Thumbnail */}
       <ShimmerImage
         src={isDesktop ? video.thumbnailPc : video.thumbnailMob}
-        alt={video.title?.en || "Video thumbnail"}
+        alt={video.title?.[lang] || video.title?.en || "Video thumbnail"}
         loading="lazy"
         decoding="async"
         wrapperClassName="w-full"

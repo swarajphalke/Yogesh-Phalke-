@@ -78,10 +78,12 @@ export default function Gallery() {
       {lightboxIdx !== null && (
         <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4" onClick={close}>
           <button onClick={(e) => { e.stopPropagation(); close() }}
+            aria-label="Close gallery image"
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
             <X size={20} />
           </button>
           <button onClick={(e) => { e.stopPropagation(); prev() }}
+            aria-label="Previous gallery image"
             className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-orange-500/50 flex items-center justify-center text-black transition-colors">
             <ChevronLeft size={20} />
           </button>
@@ -96,6 +98,7 @@ export default function Gallery() {
             />
           </div>
           <button onClick={(e) => { e.stopPropagation(); next() }}
+            aria-label="Next gallery image"
             className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-orange-500/50 flex items-center justify-center text-black transition-colors">
             <ChevronRight size={20} />
           </button>

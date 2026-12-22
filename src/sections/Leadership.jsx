@@ -14,8 +14,8 @@ function LeaderCard({ leader, lang }) {
           <ShimmerImage
             bare
             src={leader.image}
-            alt={`${leader.name} - ${leader.role.en}`}
-            title={leader.name}
+            alt={`${lang === "mr" ? leader.nameMr : leader.name} - ${leader.role[lang] || leader.role.en}`}
+            title={lang === "mr" ? leader.nameMr : leader.name}
             loading="lazy"
             decoding="async"
             skeletonClassName="rounded-full"

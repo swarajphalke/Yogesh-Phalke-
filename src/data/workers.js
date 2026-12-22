@@ -131,7 +131,7 @@ export const workerSchemes = [
       en: ["Aadhaar Card", "Bank Passbook", "Passport Photos", "Household Address Proof"],
       mr: ["आधार कार्ड", "बँक पासबुक", "पासपोर्ट फोटो", "रहिवासी पुरावा"],
     },
-    url: "https://nrega.nic.in/",
+    url: "https://nrega.dord.gov.in/",
     portalLabel: { en: "Visit NREGA Portal", mr: "मनरेगा पोर्टल पहा" },
   },
   {
