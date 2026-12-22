@@ -1,4 +1,4 @@
-import { useState,useEffect  } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
@@ -53,7 +53,28 @@ export default function About() {
 
   const [readMore, setReadMore] = useState(false);
 
- const [currentImage, setCurrentImage] = useState(0);
+  const [currentImage, setCurrentImage] = useState(0);
+  const [loadedAboutImgs, setLoadedAboutImgs] = useState({});
+  const aboutImgRefs = useRef([]);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const alreadyLoaded = {};
+      aboutImgRefs.current.forEach((img, idx) => {
+        if (img && img.complete && img.naturalWidth > 0) {
+          alreadyLoaded[idx] = true;
+        }
+      });
+      if (Object.keys(alreadyLoaded).length > 0) {
+        setLoadedAboutImgs((prev) => ({ ...prev, ...alreadyLoaded }));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
  useEffect(() => {
    const interval = setInterval(() => {
@@ -73,16 +94,30 @@ export default function About() {
           <div ref={imgRef} className="reveal order-2 lg:order-1">
             <div className="relative w-full max-w-md mx-auto lg:mx-0">
               <div className="relative w-full h-[500px] rounded-3xl overflow-hidden border border-orange-500/25 dark:border-orange-900/30 shadow-xl shadow-orange-950/15 dark:shadow-2xl dark:shadow-orange-950/50">
+                {!loadedAboutImgs[currentImage] && (
+                  <div
+                    aria-hidden="true"
+                    className="img-skeleton absolute inset-0 pointer-events-none"
+                  />
+                )}
                 {images.map((image, index) => (
                   <img
                     key={index}
+                    ref={(el) => {
+                      aboutImgRefs.current[index] = el;
+                    }}
                     src={image.src}
                     alt={image.alt}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
                     decoding="async"
+                    onLoad={() =>
+                      setLoadedAboutImgs((prev) =>
+                        prev[index] ? prev : { ...prev, [index]: true },
+                      )
+                    }
                     className={`absolute top-0 left-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
-                      index === currentImage
+                      index === currentImage && loadedAboutImgs[index]
                         ? "opacity-100"
                         : "opacity-0 pointer-events-none"
                     }`}

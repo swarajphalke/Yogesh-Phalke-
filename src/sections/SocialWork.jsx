@@ -1,6 +1,7 @@
 import { useLang } from '../context/LangContext'
 import SectionHeader from '../components/SectionHeader'
 import { useReveal } from '../components/useReveal'
+import ShimmerImage from '../components/ShimmerImage'
 import { works } from '../data/works'
 
 function WorkCard({ item, lang }) {
@@ -8,10 +9,11 @@ function WorkCard({ item, lang }) {
   return (
     <div ref={ref} className="reveal glass rounded-2xl overflow-hidden hover-lift group">
       <div className="relative overflow-hidden h-52">
-        <img
+        <ShimmerImage
+          bare
           src={item.image}
           alt={item.title.en}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="w-full h-full object-cover group-hover:scale-110"
           loading="lazy"
           decoding="async"
         />

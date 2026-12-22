@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 import { pressNotes } from "../data/press";
 import {
   Newspaper,
@@ -31,13 +32,15 @@ export function PressCard({ note, lang, onOpen, eagerImage = false }) {
     >
       {/* IMAGE */}
       <div className="relative w-full lg:h-44 overflow-hidden bg-orange-950/10 dark:bg-black/30 shrink-0">
-        <img
+        <ShimmerImage
           src={note.image}
           alt={note.title?.[lang] ?? note.title?.en ?? "Press clipping"}
           title={note.title?.[lang] ?? note.title?.en}
           loading={eagerImage ? "eager" : "lazy"}
           decoding="async"
-          className="w-full h-auto lg:h-full lg:object-cover block transition-transform duration-500 group-hover:scale-[1.03]"
+          wrapperClassName="w-full lg:h-full"
+          loadingMinHeightClass="min-h-[180px] lg:min-h-0"
+          className="w-full h-auto lg:h-full lg:object-cover block group-hover:scale-[1.03]"
         />
         <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
           <ZoomIn size={15} />
@@ -160,12 +163,15 @@ export function PressModal({
         className="relative max-w-4xl w-full max-h-[88vh] flex flex-col items-center gap-3"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
+        <ShimmerImage
           src={note.image}
           alt={note.title?.[lang] ?? note.title?.en ?? "Press clipping"}
           title={note.title?.[lang] ?? note.title?.en}
           loading="eager"
           decoding="async"
+          wrapperClassName="inline-flex items-center justify-center max-w-full rounded-2xl overflow-hidden"
+          skeletonClassName="rounded-2xl"
+          loadingMinHeightClass="min-w-[260px] min-h-[220px] sm:min-w-[420px] sm:min-h-[300px]"
           className="max-w-full max-h-[66vh] rounded-2xl object-contain shadow-2xl border border-white/10"
         />
 

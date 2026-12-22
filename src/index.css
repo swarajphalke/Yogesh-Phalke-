@@ -129,3 +129,59 @@ body {
   bottom: 0;
   background: linear-gradient(to top, var(--bg-base), transparent);
 }
+
+/* Increase Marathi text readability by ~2-2.5px on mobile without shifting layout spacing */
+@media (max-width: 767px) {
+  html[lang="mr"] body { font-size: 18px; }
+  html[lang="mr"] .text-\[10px\] { font-size: 12px; }
+  html[lang="mr"] .text-\[11px\] { font-size: 13px; }
+  html[lang="mr"] .text-xs { font-size: 14.5px; }
+  html[lang="mr"] .text-sm { font-size: 16.5px; }
+  html[lang="mr"] .text-\[15px\] { font-size: 17px; }
+  html[lang="mr"] .text-base { font-size: 18px; }
+  html[lang="mr"] .text-lg { font-size: 20px; }
+  html[lang="mr"] .text-xl { font-size: 22px; }
+  html[lang="mr"] .text-2xl { font-size: 26px; }
+  html[lang="mr"] .text-3xl { font-size: 32px; }
+  html[lang="mr"] .text-4xl { font-size: 38px; }
+  html[lang="mr"] .text-5xl { font-size: 50px; }
+  html[lang="mr"] .text-6xl { font-size: 62px; }
+  html[lang="mr"] .tag { font-size: 14px; }
+  html[lang="mr"] .mobile-dropdown-item { font-size: 15px; }
+  /* Keep brand logo subtitle (and lockup name) at original size */
+  html[lang="mr"] .brand-subtitle { font-size: 0.75rem; }
+  html[lang="mr"] .brand-title { font-size: 0.875rem; }
+}
+
+/* Live shimmer skeleton for loading images & thumbnails */
+.img-skeleton {
+  background: linear-gradient(
+    110deg,
+    #f0e2d3 20%,
+    #fff6ed 45%,
+    #f0e2d3 70%
+  );
+  background-size: 220% 100%;
+  animation: imgShimmer 1.4s ease-in-out infinite;
+}
+
+html.dark .img-skeleton {
+  background: linear-gradient(
+    110deg,
+    #1c0c04 20%,
+    #32180b 45%,
+    #1c0c04 70%
+  );
+  background-size: 220% 100%;
+}
+
+@keyframes imgShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton {
+    animation: none;
+  }
+}

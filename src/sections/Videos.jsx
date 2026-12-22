@@ -11,6 +11,7 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 import { videos } from "../data/videos";
 
 function formatTime(secs) {
@@ -335,12 +336,14 @@ export function ReelCard({ video, lang, onOpen }) {
       className="reveal group relative w-full text-left rounded-2xl overflow-hidden bg-[#fdf8f3] dark:bg-[#120500] border border-orange-500/20 dark:border-orange-500/15 hover:border-orange-500/50 shadow-md shadow-orange-950/10 dark:shadow-none hover-lift focus:outline-none focus:ring-2 focus:ring-orange-500"
     >
       {/* Thumbnail */}
-      <img
+      <ShimmerImage
         src={isDesktop ? video.thumbnailPc : video.thumbnailMob}
         alt={video.title?.en || "Video thumbnail"}
         loading="lazy"
         decoding="async"
-        className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
+        wrapperClassName="w-full"
+        loadingMinHeightClass="aspect-[9/16] min-h-[300px]"
+        className="w-full h-auto block group-hover:scale-105"
       />
 
       {/* Gradient Overlay */}

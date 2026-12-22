@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useLang } from '../context/LangContext'
 import SectionHeader from '../components/SectionHeader'
 import { useReveal } from '../components/useReveal'
+import ShimmerImage from '../components/ShimmerImage'
 import { galleryImages } from '../data/gallery'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
@@ -18,10 +19,11 @@ function GalleryGrid({ images, onOpen }) {
           onClick={() => onOpen(i)}
           className="group relative aspect-square rounded-xl overflow-hidden hover-lift focus:outline-none focus:ring-2 focus:ring-orange-500"
         >
-          <img
+          <ShimmerImage
+            bare
             src={src}
             alt={`Gallery ${i + 1}`}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="w-full h-full object-cover group-hover:scale-110"
             loading="lazy"
             decoding="async"
           />
@@ -83,12 +85,16 @@ export default function Gallery() {
             className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-orange-500/50 flex items-center justify-center text-black transition-colors">
             <ChevronLeft size={20} />
           </button>
-          <img
-            src={images[lightboxIdx]}
-            alt=""
-            className="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain"
-            onClick={e => e.stopPropagation()}
-          />
+          <div onClick={e => e.stopPropagation()}>
+            <ShimmerImage
+              src={images[lightboxIdx]}
+              alt={`Gallery ${lightboxIdx + 1}`}
+              wrapperClassName="inline-flex items-center justify-center max-w-full rounded-xl overflow-hidden"
+              skeletonClassName="rounded-xl"
+              loadingMinHeightClass="min-w-[260px] min-h-[220px] sm:min-w-[440px] sm:min-h-[320px]"
+              className="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain"
+            />
+          </div>
           <button onClick={(e) => { e.stopPropagation(); next() }}
             className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-orange-500/50 flex items-center justify-center text-black transition-colors">
             <ChevronRight size={20} />

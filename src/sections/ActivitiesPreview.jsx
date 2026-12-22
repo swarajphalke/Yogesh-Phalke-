@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 
 import { banners } from "../data/banners";
 
@@ -16,11 +17,12 @@ function BannerCard({ item, lang }) {
       ref={ref}
       className="reveal group relative rounded-2xl overflow-hidden aspect-video hover-lift cursor-pointer bg-gray-200"
     >
-      <img
+      <ShimmerImage
+        bare
         src={item.image}
         alt={item.title.en}
         decoding="async"
-        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+        className="w-full h-full object-cover group-hover:scale-105"
       />
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />

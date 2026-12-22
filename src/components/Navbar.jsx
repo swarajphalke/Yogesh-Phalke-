@@ -99,10 +99,10 @@ export default function Navbar() {
                 className="w-12 h-12 object-cover rounded-full shadow-lg"
               />
               <div className="sm:block">
-                <div className="text-[#1c0f07] dark:text-white text-sm font-semibold tracking-wide font-display">
+                <div className="brand-title text-[#1c0f07] dark:text-white text-sm font-semibold tracking-wide font-display">
                   Yogesh Phalke
                 </div>
-                <div className="text-orange-600 dark:text-orange-400 text-xs font-deva">
+                <div className="brand-subtitle text-orange-600 dark:text-orange-400 text-xs font-deva">
                   जिल्हाध्यक्ष, सातारा
                 </div>
               </div>

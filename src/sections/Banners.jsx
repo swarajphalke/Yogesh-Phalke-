@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 import { banners } from "../data/banners";
 
 /* =========================
@@ -18,13 +19,14 @@ function BannerCard({ item, lang, onClick }) {
       className="reveal group relative rounded-2xl overflow-hidden aspect-video hover-lift cursor-pointer bg-orange-950/10 dark:bg-[#1a0a00]"
     >
       {/* Image */}
-      <img
+      <ShimmerImage
+        bare
         src={item.image}
         alt={`Yogesh Phalke - ${item.title.en}`}
         title={item.title.en}
         loading="lazy"
         decoding="async"
-        className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+        className="w-full h-full object-cover group-hover:scale-105"
       />
 
       {/* Overlay */}
@@ -82,15 +84,19 @@ function ImageModal({ selected, onClose }) {
       >
         <X size={20} />
       </button>
-      <img
-        src={selected.image}
-        alt={`Yogesh Phalke - ${selected.title.en}`}
-        title={selected.title.en}
-        loading="eager"
-        decoding="async"
-        className="max-w-full max-h-[85vh] rounded-lg shadow-lg object-contain"
-        onClick={(e) => e.stopPropagation()}
-      />
+      <div onClick={(e) => e.stopPropagation()}>
+        <ShimmerImage
+          src={selected.image}
+          alt={`Yogesh Phalke - ${selected.title.en}`}
+          title={selected.title.en}
+          loading="eager"
+          decoding="async"
+          wrapperClassName="inline-flex items-center justify-center max-w-full rounded-lg overflow-hidden"
+          skeletonClassName="rounded-lg"
+          loadingMinHeightClass="min-w-[260px] min-h-[180px] sm:min-w-[440px] sm:min-h-[260px]"
+          className="max-w-full max-h-[85vh] rounded-lg shadow-lg object-contain"
+        />
+      </div>
     </div>
   );
 }

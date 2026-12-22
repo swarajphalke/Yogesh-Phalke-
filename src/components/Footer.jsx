@@ -44,10 +44,10 @@ export default function Footer() {
                 className="w-11 h-11 object-cover rounded-full shadow-lg border border-orange-500/20"
               />
               <div>
-                <div className="text-[#1c0f07] dark:text-white font-semibold text-sm tracking-wide font-display">
+                <div className="brand-title text-[#1c0f07] dark:text-white font-semibold text-sm tracking-wide font-display">
                   Yogesh Phalke
                 </div>
-                <div className="text-orange-600 dark:text-orange-400 text-xs font-deva">
+                <div className="brand-subtitle text-orange-600 dark:text-orange-400 text-xs font-deva">
                   जिल्हाध्यक्ष, सातारा
                 </div>
               </div>

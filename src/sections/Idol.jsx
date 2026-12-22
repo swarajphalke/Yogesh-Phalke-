@@ -1,6 +1,7 @@
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 import { idols } from "../data/idols";
 import { useState } from "react";
 
@@ -15,13 +16,16 @@ const [expanded, setExpanded] = useState(false);
     >
       {/* Image Wrapper */}
       <div className="relative w-full overflow-hidden rounded-3xl">
-        <img
+        <ShimmerImage
           src={img}
           alt={`${name.en} - ${quote.en}`}
           title={name.en}
           loading="lazy"
           decoding="async"
-          className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+          wrapperClassName="w-full rounded-3xl"
+          skeletonClassName="rounded-3xl"
+          loadingMinHeightClass="min-h-[380px] sm:min-h-[420px]"
+          className="w-full h-auto object-cover group-hover:scale-105"
         />
 
         {/* Gradient Overlay */}

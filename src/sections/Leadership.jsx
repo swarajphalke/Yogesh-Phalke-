@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLang } from "../context/LangContext";
 import SectionHeader from "../components/SectionHeader";
 import { useReveal } from "../components/useReveal";
+import ShimmerImage from "../components/ShimmerImage";
 import { leaders } from "../data/leaders";
 
 function LeaderCard({ leader, lang }) {
@@ -9,14 +10,16 @@ function LeaderCard({ leader, lang }) {
   return (
     <div ref={ref} className="reveal text-center group transition-transform duration-300 hover:-translate-y-1.5">
       <div className="relative mx-auto mb-4 w-28 h-28 md:w-36 md:h-36">
-        <div className="w-full h-full rounded-full overflow-hidden border-2 border-orange-500/30 group-hover:border-orange-500/70 transition-colors duration-300 shadow-lg shadow-orange-950/30">
-          <img
+        <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-orange-500/30 group-hover:border-orange-500/70 transition-colors duration-300 shadow-lg shadow-orange-950/30">
+          <ShimmerImage
+            bare
             src={leader.image}
             alt={`${leader.name} - ${leader.role.en}`}
             title={leader.name}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            skeletonClassName="rounded-full"
+            className="w-full h-full object-cover group-hover:scale-110"
           />
         </div>
         <div className="absolute inset-0 rounded-full ring-2 ring-orange-500/0 group-hover:ring-orange-500/30 ring-offset-2 ring-offset-transparent transition-all duration-300" />
