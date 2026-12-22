@@ -11,6 +11,7 @@ import CampaignsPage from "./pages/CampaignsPage";
 import LeadershipPage from "./pages/LeadershipPage";
 import GalleryPage from "./pages/GalleryPage";
 import ContactPage from "./pages/ContactPage";
+import WorkersPage from "./pages/WorkersPage";
 import NotFound from "./pages/NotFound";
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/videos" element={<VideosPage />} />
             <Route path="/press" element={<PressPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
+            <Route path="/workers" element={<WorkersPage />} />
             <Route path="/leadership" element={<LeadershipPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact" element={<ContactPage />} />

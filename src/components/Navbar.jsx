@@ -64,6 +64,7 @@ export default function Navbar() {
 
   const activities = [
     // { name: "work", label: t.nav.work, path: "/social-work" },
+    { name: "workers", label: t.nav.workers, path: "/workers" },
     { name: "banners", label: t.nav.banners, path: "/campaigns" },
   ];
 
