@@ -3,6 +3,7 @@ import { LangProvider } from "./context/LangContext";
 import Navbar from "./components/Navbar";
  import Footer from "./components/Footer";
  import ScrollToTop from "./components/ScrollToTop";
+import WorkersStickyButton from "./components/WorkersStickyButton";
 import Home from "./pages/Home";
  import SocialWorkPage from "./pages/SocialWorkPage";
 import VideosPage from "./pages/VideosPage";
@@ -27,7 +28,9 @@ export default function App() {
             <Route path="/videos" element={<VideosPage />} />
             <Route path="/press" element={<PressPage />} />
             <Route path="/campaigns" element={<CampaignsPage />} />
-            <Route path="/workers" element={<WorkersPage />} />
+            <Route path="/workers" element={<WorkersPage view="schemes" />} />
+            <Route path="/workers/schemes" element={<WorkersPage view="schemes" />} />
+            <Route path="/workers/rights" element={<WorkersPage view="rights" />} />
             <Route path="/leadership" element={<LeadershipPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact" element={<ContactPage />} />
@@ -36,6 +39,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <WorkersStickyButton />
       </BrowserRouter>
     </LangProvider>
   );
