@@ -70,7 +70,7 @@ export default function Navbar() {
   const media = [
     { name: "videos", label: t.nav.videos, path: "/videos" },
     { name: "press", label: t.nav.press, path: "/press" },
-    { name: "gallery", label: t.nav.gallery, path: "/gallery" },
+    // { name: "gallery", label: t.nav.gallery, path: "/gallery" },
   ];
 
   const isMediaActive = media.some((item) => item.path === pathname);

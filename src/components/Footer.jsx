@@ -8,7 +8,7 @@ export default function Footer() {
   const navLinks = [
     { name: "home", path: "/" },
     { name: "workers", path: "/workers" },
-    { name: "gallery", path: "/gallery" },
+    // { name: "gallery", path: "/gallery" },
     { name: "press", path: "/press" },
     { name: "banners", path: "/campaigns" },
     { name: "videos", path: "/videos" },

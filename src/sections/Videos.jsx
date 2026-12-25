@@ -28,11 +28,12 @@ function formatTime(secs) {
 function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
   const videoRef = useRef(null);
   const hideTimerRef = useRef(null);
+  const hasShownIntroRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== "undefined" && window.innerWidth < 768,
   );
-  const [showMobileOverlay, setShowMobileOverlay] = useState(false);
+  const [showMobileOverlay, setShowMobileOverlay] = useState(true);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -55,6 +56,15 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
       }
     };
 
+    const startIntroHideTimer = () => {
+      clearHideTimer();
+      setShowMobileOverlay(true);
+      hideTimerRef.current = setTimeout(() => {
+        hasShownIntroRef.current = true;
+        setShowMobileOverlay(false);
+      }, 3000);
+    };
+
     const handleTimeUpdate = () => {
       setCurrentTime(el.currentTime);
       setProgress((el.currentTime / el.duration) * 100 || 0);
@@ -62,11 +72,29 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
     const handleLoadedMetadata = () => setDuration(el.duration);
     const handlePlay = () => {
       setIsPlaying(true);
-      clearHideTimer();
-      setShowMobileOverlay(true);
-      hideTimerRef.current = setTimeout(() => {
+      if (hasShownIntroRef.current) {
+        clearHideTimer();
         setShowMobileOverlay(false);
-      }, 2000);
+      } else {
+        // Keep overlay visible while buffering; timer starts once frames play
+        clearHideTimer();
+        setShowMobileOverlay(true);
+      }
+    };
+    const handlePlaying = () => {
+      setIsPlaying(true);
+      if (hasShownIntroRef.current) {
+        clearHideTimer();
+        setShowMobileOverlay(false);
+      } else {
+        startIntroHideTimer();
+      }
+    };
+    const handleWaiting = () => {
+      if (!hasShownIntroRef.current) {
+        clearHideTimer();
+        setShowMobileOverlay(true);
+      }
     };
     const handlePause = () => {
       setIsPlaying(false);
@@ -76,6 +104,8 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
     el.addEventListener("timeupdate", handleTimeUpdate);
     el.addEventListener("loadedmetadata", handleLoadedMetadata);
     el.addEventListener("play", handlePlay);
+    el.addEventListener("playing", handlePlaying);
+    el.addEventListener("waiting", handleWaiting);
     el.addEventListener("pause", handlePause);
 
     return () => {
@@ -83,6 +113,8 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
       el.removeEventListener("timeupdate", handleTimeUpdate);
       el.removeEventListener("loadedmetadata", handleLoadedMetadata);
       el.removeEventListener("play", handlePlay);
+      el.removeEventListener("playing", handlePlaying);
+      el.removeEventListener("waiting", handleWaiting);
       el.removeEventListener("pause", handlePause);
     };
   }, []);
@@ -135,7 +167,7 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
 
       {/* Top & bottom gradient */}
       <div
-        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35 pointer-events-none transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35 pointer-events-none transition-opacity duration-700 ease-in-out ${
           showOverlay ? "opacity-100" : "opacity-0 md:group-hover/player:opacity-100"
         }`}
       />
@@ -151,7 +183,7 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
 
       {/* Slim bottom progress bar when overlay is hidden */}
       <div
-        className={`absolute bottom-0 inset-x-0 h-1 bg-white/15 z-10 pointer-events-none transition-opacity duration-300 ${
+        className={`absolute bottom-0 inset-x-0 h-1 bg-white/15 z-10 pointer-events-none transition-opacity duration-700 ease-in-out ${
           showOverlay ? "opacity-0" : "opacity-100 md:group-hover/player:opacity-0"
         }`}
       >
@@ -163,10 +195,10 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
 
       {/* Full bottom info & controls (2s on play for mobile, always when paused, hover on desktop) */}
       <div
-        className={`absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-3 z-20 transition-opacity duration-300 ${
+        className={`absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-3 z-20 transition-[opacity,transform] duration-700 ease-in-out ${
           showOverlay
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none md:group-hover/player:opacity-100 md:group-hover/player:pointer-events-auto"
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 translate-y-3 pointer-events-none md:group-hover/player:opacity-100 md:group-hover/player:translate-y-0 md:group-hover/player:pointer-events-auto"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
