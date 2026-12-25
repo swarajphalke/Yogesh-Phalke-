@@ -1,5 +1,127 @@
 export const pressNotes = [
   // ===== 2026 =====
+
+  {
+    id: 48,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-media-coverage-collage.webp",
+    title: {
+      en: "Extensive Media Coverage of Workers' Rights Initiatives",
+      mr: "कामगारांच्या हक्कांच्या उपक्रमांना प्रसारमाध्यमांतून प्रसिद्धी",
+    },
+    source: "Multiple Publications",
+    date: "Apr 2026",
+    desc: {
+      en: "Multiple newspapers highlighted Yogesh Phalke's initiatives, including workers' rights campaigns, organizational development and public outreach activities across Satara district.",
+      mr: "सातारा जिल्ह्यातील कामगार हक्क मोहीम, संघटनात्मक उपक्रम आणि जनसंपर्क कार्यक्रमांची विविध वृत्तपत्रांनी दखल घेतली.",
+    },
+  },
+  {
+    id: 47,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-campaign-pragati-times-july-2026.webp",
+    title: {
+      en: "Shiv Kamgar Sena Announces District-Wide Workers' Rights Campaign",
+      mr: "कामगारांच्या हक्कांसाठी शिवसेना कामगार सेनेची जिल्हाभर मोहीम",
+    },
+    source: "Pragati Times",
+    date: "12 Jul 2026",
+    desc: {
+      en: "Yogesh Phalke announced the 'Kamgar Hakk Aaplya Dari' initiative to directly address workers' concerns, provide legal guidance and strengthen worker support across Satara district.",
+      mr: "कामगारांच्या समस्या प्रत्यक्ष जाणून घेऊन त्यांना कायदेशीर मार्गदर्शन व मदत उपलब्ध करून देण्यासाठी योगेश फाळके यांनी 'कामगार हक्क आपल्या दारी' हा उपक्रम जाहीर केला.",
+    },
+  },
+  {
+    id: 46,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-campaign-satyashodhak-maharashtra-news.webp",
+    title: {
+      en: "District-Wide Workers' Rights Campaign to Resolve Labour Issues",
+      mr: "कामगारांच्या हक्कांसाठी शिवसेना कामगार सेनेची जिल्हाभर मोहीम",
+    },
+    source: "Satyashodhak Maharashtra News",
+    date: "13 Jul 2026",
+    desc: {
+      en: "Shiv Sena Kamgar Sena announced a special public outreach initiative titled 'Kamgar Hakk Aaplya Dari' to resolve workers' problems and protect their legal rights.",
+      mr: "कामगारांच्या समस्या सोडविण्यासाठी आणि त्यांच्या कायदेशीर हक्कांचे संरक्षण करण्यासाठी 'कामगार हक्क आपल्या दारी' ही विशेष जनसंपर्क मोहीम जाहीर करण्यात आली.",
+    },
+  },
+  {
+    id: 45,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-campaign-esatara-news.webp",
+    title: {
+      en: "Shiv Kamgar Sena Launches Workers' Rights Public Outreach Campaign",
+      mr: "शिवसेना कामगार सेनेची कामगार हक्क आपल्या दारी जनसंपर्क मोहीम",
+    },
+    source: "Satara News",
+    date: "13 Jul 2026",
+    desc: {
+      en: "The campaign aims to visit workers across Satara district, understand their problems and provide guidance on labour laws, PF, ESI, wages and other benefits.",
+      mr: "सातारा जिल्ह्यातील कामगारांना भेटून त्यांच्या समस्या जाणून घेणे आणि पीएफ, ईएसआय, वेतन व इतर कायदेशीर हक्कांबाबत मार्गदर्शन करणे हा या मोहिमेचा उद्देश आहे.",
+    },
+  },
+  {
+    id: 44,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-campaign-sakal-july-2026.webp",
+    title: {
+      en: "Shiv Kamgar Sena's Workers' Rights Campaign Across Satara District",
+      mr: "शिवसेना कामगार सेनेची मोहीम जिल्हाभर राबविणार",
+    },
+    source: "Sakal",
+    date: "13 Jul 2026",
+    desc: {
+      en: "Yogesh Phalke announced a district-wide workers' rights campaign to address labour issues, protect workers' rights and ensure effective implementation of labour laws.",
+      mr: "कामगारांच्या समस्या सोडविणे, त्यांच्या हक्कांचे संरक्षण करणे आणि कामगार कायद्यांची प्रभावी अंमलबजावणी करण्यासाठी जिल्हाभर मोहीम राबविण्याची माहिती योगेश फाळके यांनी दिली.",
+    },
+  },
+  {
+    id: 43,
+    image:
+      "/images/press/yogesh-phalke-shiv-sena-election-campaign-satara-news-oct-2026.webp",
+    title: {
+      en: "Strong Election Campaign for Shiv Sena Candidates in Wai",
+      mr: "शिक्षक व पदवीधर मतदारसंघ निवडणुकीत शिवसेनेची वाईत जोरदार प्रचार मोहीम",
+    },
+    source: "Satara News",
+    date: "25 Oct 2026",
+    desc: {
+      en: "Yogesh Phalke actively participated in election campaigning and booth management for Shiv Sena candidates in Wai.",
+      mr: "वाई येथे शिवसेनेच्या उमेदवारांच्या प्रचारासाठी योगेश फाळके यांनी सक्रिय सहभाग घेतला. प्रचार नियोजन व बूथ व्यवस्थापनावर विशेष भर देण्यात आला.",
+    },
+  },
+  {
+    id: 42,
+    image:
+      "/images/press/yogesh-phalke-wai-midc-workers-rights-pragati-times.webp",
+    title: {
+      en: "Investigation Demanded into Workers' Rights Violations in Wai MIDC",
+      mr: "वाई एमआयडीसीतील कामगारांच्या हक्कांवर गदा?",
+    },
+    source: "Pragati Times",
+    date: "26 Nov 2026",
+    desc: {
+      en: "Yogesh Phalke demanded an investigation into complaints regarding unpaid bonuses, PF, ESI and other statutory benefits for workers in Wai MIDC.",
+      mr: "वाई एमआयडीसीतील कामगारांना बोनस, पीएफ, ईएसआय व इतर कायदेशीर लाभ मिळत नसल्याच्या तक्रारींची चौकशी करण्याची मागणी योगेश फाळके यांनी केली.",
+    },
+  },
+  {
+    id: 41,
+    image:
+      "/images/press/yogesh-phalke-workers-rights-investigation-satara-news.webp",
+    title: {
+      en: "Demand for Action Against Companies Denying Workers' Legal Benefits",
+      mr: "कायद्येशीर लाभ न देणाऱ्या कंपन्यांना कामगार आयुक्तांसमोर जाब द्यावा लागणार",
+    },
+    source: "Satara News",
+    date: "Undated",
+    desc: {
+      en: "Yogesh Phalke raised concerns about companies and contractors allegedly denying workers their legal benefits, including bonus, PF, ESI and other statutory entitlements.",
+      mr: "कामगारांना बोनस, पीएफ, ईएसआय व इतर कायदेशीर लाभ न देणाऱ्या कंपन्या आणि कंत्राटदारांविरोधात योगेश फाळके यांनी कारवाईची मागणी केली.",
+    },
+  },
+
   {
     id: 40,
     image: "/images/press/road-construction-quality-inspection-satara-news.jpg",
