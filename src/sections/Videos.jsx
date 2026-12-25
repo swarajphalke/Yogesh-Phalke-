@@ -27,10 +27,65 @@ function formatTime(secs) {
 
 function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
   const videoRef = useRef(null);
+  const hideTimerRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < 768,
+  );
+  const [showMobileOverlay, setShowMobileOverlay] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const handler = (e) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    const clearHideTimer = () => {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = null;
+      }
+    };
+
+    const handleTimeUpdate = () => {
+      setCurrentTime(el.currentTime);
+      setProgress((el.currentTime / el.duration) * 100 || 0);
+    };
+    const handleLoadedMetadata = () => setDuration(el.duration);
+    const handlePlay = () => {
+      setIsPlaying(true);
+      clearHideTimer();
+      setShowMobileOverlay(true);
+      hideTimerRef.current = setTimeout(() => {
+        setShowMobileOverlay(false);
+      }, 2000);
+    };
+    const handlePause = () => {
+      setIsPlaying(false);
+      clearHideTimer();
+    };
+
+    el.addEventListener("timeupdate", handleTimeUpdate);
+    el.addEventListener("loadedmetadata", handleLoadedMetadata);
+    el.addEventListener("play", handlePlay);
+    el.addEventListener("pause", handlePause);
+
+    return () => {
+      clearHideTimer();
+      el.removeEventListener("timeupdate", handleTimeUpdate);
+      el.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      el.removeEventListener("play", handlePlay);
+      el.removeEventListener("pause", handlePause);
+    };
+  }, []);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -41,31 +96,6 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
       setIsPlaying(false);
     });
   }, [isMuted]);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-
-    const handleTimeUpdate = () => {
-      setCurrentTime(el.currentTime);
-      setProgress((el.currentTime / el.duration) * 100 || 0);
-    };
-    const handleLoadedMetadata = () => setDuration(el.duration);
-    const handlePlay = () => setIsPlaying(true);
-    const handlePause = () => setIsPlaying(false);
-
-    el.addEventListener("timeupdate", handleTimeUpdate);
-    el.addEventListener("loadedmetadata", handleLoadedMetadata);
-    el.addEventListener("play", handlePlay);
-    el.addEventListener("pause", handlePause);
-
-    return () => {
-      el.removeEventListener("timeupdate", handleTimeUpdate);
-      el.removeEventListener("loadedmetadata", handleLoadedMetadata);
-      el.removeEventListener("play", handlePlay);
-      el.removeEventListener("pause", handlePause);
-    };
-  }, []);
 
   const togglePlay = () => {
     const el = videoRef.current;
@@ -86,6 +116,8 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
     el.currentTime = ratio * el.duration;
   };
 
+  const showOverlay = !isPlaying || (isMobile && showMobileOverlay);
+
   return (
     <div
       className="group/player relative inline-flex items-center justify-center bg-black select-none cursor-pointer rounded-3xl overflow-hidden"
@@ -101,10 +133,10 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
         className="max-h-[84vh] max-w-[92vw] sm:max-w-[440px] w-auto h-auto block rounded-3xl"
       />
 
-      {/* Top & bottom gradient (shown on hover or when paused) */}
+      {/* Top & bottom gradient */}
       <div
         className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/35 pointer-events-none transition-opacity duration-300 ${
-          isPlaying ? "opacity-0 group-hover/player:opacity-100" : "opacity-100"
+          showOverlay ? "opacity-100" : "opacity-0 md:group-hover/player:opacity-100"
         }`}
       />
 
@@ -117,10 +149,10 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
         </div>
       )}
 
-      {/* Slim bottom progress bar when not hovering */}
+      {/* Slim bottom progress bar when overlay is hidden */}
       <div
         className={`absolute bottom-0 inset-x-0 h-1 bg-white/15 z-10 pointer-events-none transition-opacity duration-300 ${
-          isPlaying ? "opacity-100 group-hover/player:opacity-0" : "opacity-0"
+          showOverlay ? "opacity-0" : "opacity-100 md:group-hover/player:opacity-0"
         }`}
       >
         <div
@@ -129,12 +161,12 @@ function ReelModalPlayer({ video, lang, isMuted, onToggleMute }) {
         />
       </div>
 
-      {/* Full bottom info & controls (shown on hover or when paused) */}
+      {/* Full bottom info & controls (2s on play for mobile, always when paused, hover on desktop) */}
       <div
         className={`absolute bottom-0 inset-x-0 p-4 sm:p-5 space-y-3 z-20 transition-opacity duration-300 ${
-          isPlaying
-            ? "opacity-0 pointer-events-none group-hover/player:opacity-100 group-hover/player:pointer-events-auto"
-            : "opacity-100 pointer-events-auto"
+          showOverlay
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none md:group-hover/player:opacity-100 md:group-hover/player:pointer-events-auto"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
