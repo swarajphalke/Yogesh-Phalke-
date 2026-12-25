@@ -4,16 +4,16 @@ export const pressNotes = [
   {
     id: 48,
     image:
-      "/images/press/yogesh-phalke-workers-rights-media-coverage-collage.jpg",
+      "/images/press/shivsena_social_media_satara_14051004_122802124.jpg",
     title: {
-      en: "Extensive Media Coverage of Workers' Rights Initiatives",
-      mr: "कामगारांच्या हक्कांच्या उपक्रमांना प्रसारमाध्यमांतून प्रसिद्धी",
+      en: "Wai & Khandala Taluka Shiv Sena Office-Bearers Meeting",
+      mr: "वाई, खंडाळा तालुका शिवसेना पदाधिकारी बैठक उत्साहात",
     },
-    source: "Multiple Publications",
-    date: "Apr 2026",
+    source: "Punya Nagari",
+    date: "02 Aug 2026",
     desc: {
-      en: "Multiple newspapers highlighted Yogesh Phalke's initiatives, including workers' rights campaigns, organizational development and public outreach activities across Satara district.",
-      mr: "सातारा जिल्ह्यातील कामगार हक्क मोहीम, संघटनात्मक उपक्रम आणि जनसंपर्क कार्यक्रमांची विविध वृत्तपत्रांनी दखल घेतली.",
+      en: "Preparatory meeting of Shiv Sena office-bearers from Wai and Khandala talukas held ahead of Dr. Shrikant Shinde's Satara district meeting, with District Chief Yogesh Phalke attending.",
+      mr: "खा. डॉ. श्रीकांत शिंदे यांच्या सातारा जिल्हा बैठकीच्या पूर्वतयारीसाठी वाई व खंडाळा तालुका शिवसेना पदाधिकाऱ्यांची बैठक उत्साहात पार पडली; शिव कामगार सेना जिल्हाप्रमुख योगेश फाळके यांची उपस्थिती.",
     },
   },
   {

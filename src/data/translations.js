@@ -67,10 +67,6 @@ export const translations = {
       heading: "Press Notes",
       sub: "Media coverage and public statements",
       all: "All",
-      searchPlaceholder: "Search headlines, topics, or newspaper...",
-      allSources: "All Newspapers",
-      clearFilters: "Clear Filters",
-      noResults: "No press notes match your selected filters.",
     },
     workers: {
       heading: "Workers' Welfare Desk",
@@ -198,10 +194,6 @@ export const translations = {
       heading: "प्रसारमाध्यम",
       sub: "माध्यमांमधील बातम्या व निवेदने",
       all: "सर्व",
-      searchPlaceholder: "बातमी, विषय किंवा वृत्तपत्र शोधा...",
-      allSources: "सर्व वृत्तपत्रे",
-      clearFilters: "फिल्टर काढा",
-      noResults: "निवडलेल्या फिल्टरनुसार कोणतीही बातमी सापडली नाही.",
     },
     workers: {
       heading: "कामगार कल्याण व मदत कक्ष",

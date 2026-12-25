@@ -743,7 +743,7 @@ export const videos = [
     id: 75,
     video: "/videos/reel/Reel75.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t75.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t75.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t75.png",
     title: {
       en: "Support Extended to Veer Jiva Mahale’s Legacy",
       mr: "वीर जीवा महाले यांच्या वारशाला मदतीचा सन्मान",
@@ -753,7 +753,7 @@ export const videos = [
     id: 76,
     video: "/videos/reel/Reel76.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t76.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t76.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t76.png",
     title: {
       en: "Shiv Sena Office Bearers’ Review Meeting",
       mr: "शिवसेना पदाधिकारी आढावा बैठक",
@@ -763,7 +763,7 @@ export const videos = [
     id: 77,
     video: "/videos/reel/Reel77.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t77.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t77.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t77.png",
     title: {
       en: "Yogesh Phalke Meets Shambhuraj Desai",
       mr: "योगेश फाळके यांची शंभूराज देसाई यांच्यासोबत भेट",
@@ -773,7 +773,7 @@ export const videos = [
     id: 78,
     video: "/videos/reel/Reel78.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t78.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t78.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t78.png",
     title: {
       en: "Discussion with Shambhuraj Desai",
       mr: "शंभूराज देसाई यांच्यासोबत चर्चा",
@@ -807,6 +807,136 @@ export const videos = [
     title: {
       en: "Raising Voice Against Poor Road Construction",
       mr: "निकृष्ट रस्त्याच्या कामाविरोधात आवाज",
+    },
+  },
+  {
+    id: 82,
+    video: "/videos/reel/Reel82.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t82.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t82.webp",
+    title: {
+      en: "Meeting Workers and Understanding Their Issues in Shirwal MIDC",
+      mr: "शिरवळ एमआयडीसीतील कामगारांच्या समस्या जाणून घेतल्या",
+    },
+  },
+  {
+    id: 83,
+    video: "/videos/reel/Reel83.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t83.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t83.webp",
+    title: {
+      en: "Meeting with Guardian Minister Shambhuraj Desai",
+      mr: "पालकमंत्री शंभूराज देसाई साहेबांसोबत सदिच्छा भेट",
+    },
+  },
+  {
+    id: 84,
+    video: "/videos/reel/Reel84.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t84.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t84.webp",
+    title: {
+      en: "Courtesy Visit to Deputy CM Eknath Shinde at Dare Village",
+      mr: "दरे गावात उपमुख्यमंत्री एकनाथ शिंदे साहेबांची सदिच्छा भेट",
+    },
+  },
+  {
+    id: 85,
+    video: "/videos/reel/Reel85.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t85.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t85.webp",
+    title: {
+      en: "Review Meeting on Wai Taluka Organization and Development",
+      mr: "वाई तालुक्यातील संघटनात्मक व विकासकामांचा आढावा",
+    },
+  },
+  {
+    id: 86,
+    video: "/videos/reel/Reel86.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t86.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t86.webp",
+    title: {
+      en: "Raising Serious Issues of ST Employees with the Labour Commissioner",
+      mr: "एसटी कर्मचाऱ्यांच्या अन्यायाविरोधात कामगार आयुक्तांकडे तक्रार",
+    },
+  },
+  {
+    id: 87,
+    video: "/videos/reel/Reel87.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t87.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t87.webp",
+    title: {
+      en: "District President Yogesh Dada Phalke",
+      mr: "जिल्हाध्यक्ष योगेश दादा फाळके",
+    },
+  },
+  {
+    id: 88,
+    video: "/videos/reel/Reel88.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t88.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t88.webp",
+    title: {
+      en: "Strong Stand for Workers' Rights and Benefits",
+      mr: "कामगारांच्या न्याय्य हक्कांसाठी ठाम पुढाकार",
+    },
+  },
+  {
+    id: 89,
+    video: "/videos/reel/Reel89.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t89.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t89.webp",
+    title: {
+      en: "Hearing on ST Employees' Rights and Workplace Issues",
+      mr: "एसटी कर्मचाऱ्यांच्या हक्कांसाठी कामगार आयुक्तांकडे सुनावणी",
+    },
+  },
+  {
+    id: 90,
+    video: "/videos/reel/Reel90.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t90.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t90.webp",
+    title: {
+      en: "Diwali Padwa Gathering and Festive Get-Together",
+      mr: "दिवाळी पाडवा स्नेहमेळावा व फराळ कार्यक्रम",
+    },
+  },
+  {
+    id: 91,
+    video: "/videos/reel/Reel91.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t91.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t91.webp",
+    title: {
+      en: "Birthday Wishes to Minister Shambhuraj Desai",
+      mr: "नामदार शंभूराज देसाई साहेबांना वाढदिवसाच्या हार्दिक शुभेच्छा",
+    },
+  },
+  {
+    id: 92,
+    video: "/videos/reel/Reel92.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t92.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t92.webp",
+    title: {
+      en: "Strong Response to Shiv Sena's Wai Taluka Outreach Tour",
+      mr: "शिवसेनेच्या वाई तालुका संपर्क दौऱ्याला उत्स्फूर्त प्रतिसाद",
+    },
+  },
+  {
+    id: 93,
+    video: "/videos/reel/Reel93.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t93.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t93.webp",
+    title: {
+      en: "₹15 Lakh Funding Discussion for Water Supply in Pachpute Wadi",
+      mr: "पाचपुतेवाडीच्या पाणीपुरवठ्यासाठी १५ लाखांच्या निधीबाबत चर्चा",
+    },
+  },
+  {
+    id: 94,
+    video: "/videos/reel/Reel94.mp4",
+    thumbnailMob: "/videos/thumbnail/mob/t94.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t94.webp",
+    title: {
+      en: "Strengthening Shiv Sena's Organization Across Wai Taluka",
+      mr: "वाई तालुक्यात शिवसेनेची संघटनात्मक बांधणी अधिक मजबूत",
     },
   },
 ];
