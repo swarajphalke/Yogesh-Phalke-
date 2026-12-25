@@ -4,7 +4,7 @@ export const pressNotes = [
   {
     id: 48,
     image:
-      "/images/press/yogesh-phalke-workers-rights-media-coverage-collage.webp",
+      "/images/press/yogesh-phalke-workers-rights-media-coverage-collage.jpg",
     title: {
       en: "Extensive Media Coverage of Workers' Rights Initiatives",
       mr: "कामगारांच्या हक्कांच्या उपक्रमांना प्रसारमाध्यमांतून प्रसिद्धी",
@@ -19,7 +19,7 @@ export const pressNotes = [
   {
     id: 47,
     image:
-      "/images/press/yogesh-phalke-workers-rights-campaign-pragati-times-july-2026.webp",
+      "/images/press/yogesh-phalke-workers-rights-campaign-pragati-times-july-2026.jpg",
     title: {
       en: "Shiv Kamgar Sena Announces District-Wide Workers' Rights Campaign",
       mr: "कामगारांच्या हक्कांसाठी शिवसेना कामगार सेनेची जिल्हाभर मोहीम",
@@ -34,7 +34,7 @@ export const pressNotes = [
   {
     id: 46,
     image:
-      "/images/press/yogesh-phalke-workers-rights-campaign-satyashodhak-maharashtra-news.webp",
+      "/images/press/yogesh-phalke-workers-rights-campaign-satyashodhak-maharashtra-news.jpg",
     title: {
       en: "District-Wide Workers' Rights Campaign to Resolve Labour Issues",
       mr: "कामगारांच्या हक्कांसाठी शिवसेना कामगार सेनेची जिल्हाभर मोहीम",
@@ -49,7 +49,7 @@ export const pressNotes = [
   {
     id: 45,
     image:
-      "/images/press/yogesh-phalke-workers-rights-campaign-esatara-news.webp",
+      "/images/press/yogesh-phalke-workers-rights-campaign-esatara-news.jpg",
     title: {
       en: "Shiv Kamgar Sena Launches Workers' Rights Public Outreach Campaign",
       mr: "शिवसेना कामगार सेनेची कामगार हक्क आपल्या दारी जनसंपर्क मोहीम",
@@ -64,7 +64,7 @@ export const pressNotes = [
   {
     id: 44,
     image:
-      "/images/press/yogesh-phalke-workers-rights-campaign-sakal-july-2026.webp",
+      "/images/press/yogesh-phalke-workers-rights-campaign-sakal-july-2026.jpg",
     title: {
       en: "Shiv Kamgar Sena's Workers' Rights Campaign Across Satara District",
       mr: "शिवसेना कामगार सेनेची मोहीम जिल्हाभर राबविणार",
@@ -79,7 +79,7 @@ export const pressNotes = [
   {
     id: 43,
     image:
-      "/images/press/yogesh-phalke-shiv-sena-election-campaign-satara-news-oct-2026.webp",
+      "/images/press/yogesh-phalke-shiv-sena-election-campaign-satara-news-oct-2026.jpg",
     title: {
       en: "Strong Election Campaign for Shiv Sena Candidates in Wai",
       mr: "शिक्षक व पदवीधर मतदारसंघ निवडणुकीत शिवसेनेची वाईत जोरदार प्रचार मोहीम",
@@ -94,7 +94,7 @@ export const pressNotes = [
   {
     id: 42,
     image:
-      "/images/press/yogesh-phalke-wai-midc-workers-rights-pragati-times.webp",
+      "/images/press/yogesh-phalke-wai-midc-workers-rights-pragati-times.jpg",
     title: {
       en: "Investigation Demanded into Workers' Rights Violations in Wai MIDC",
       mr: "वाई एमआयडीसीतील कामगारांच्या हक्कांवर गदा?",
@@ -109,7 +109,7 @@ export const pressNotes = [
   {
     id: 41,
     image:
-      "/images/press/yogesh-phalke-workers-rights-investigation-satara-news.webp",
+      "/images/press/yogesh-phalke-workers-rights-investigation-satara-news.jpg",
     title: {
       en: "Demand for Action Against Companies Denying Workers' Legal Benefits",
       mr: "कायद्येशीर लाभ न देणाऱ्या कंपन्यांना कामगार आयुक्तांसमोर जाब द्यावा लागणार",
