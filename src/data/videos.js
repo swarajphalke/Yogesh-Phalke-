@@ -783,7 +783,7 @@ export const videos = [
     id: 79,
     video: "/videos/reel/Reel79.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t79.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t79.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t79.png",
     title: {
       en: "Meeting DCM Eknath Shinde at Daregaon",
       mr: "दरेगाव येथे उपमुख्यमंत्री एकनाथ शिंदे यांची सदिच्छा भेट",
@@ -793,7 +793,7 @@ export const videos = [
     id: 80,
     video: "/videos/reel/Reel80.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t80.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t80.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t80.png",
     title: {
       en: "Yuva Sena Review Meeting",
       mr: "युवा सेनेची आढावा बैठक",
@@ -803,7 +803,7 @@ export const videos = [
     id: 81,
     video: "/videos/reel/Reel81.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t81.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t81.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t81.png",
     title: {
       en: "Raising Voice Against Poor Road Construction",
       mr: "निकृष्ट रस्त्याच्या कामाविरोधात आवाज",
@@ -813,7 +813,7 @@ export const videos = [
     id: 82,
     video: "/videos/reel/Reel82.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t82.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t82.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t82.png",
     title: {
       en: "Meeting Workers and Understanding Their Issues in Shirwal MIDC",
       mr: "शिरवळ एमआयडीसीतील कामगारांच्या समस्या जाणून घेतल्या",
@@ -823,7 +823,7 @@ export const videos = [
     id: 83,
     video: "/videos/reel/Reel83.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t83.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t83.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t83.png",
     title: {
       en: "Meeting with Guardian Minister Shambhuraj Desai",
       mr: "पालकमंत्री शंभूराज देसाई साहेबांसोबत सदिच्छा भेट",
@@ -833,7 +833,7 @@ export const videos = [
     id: 84,
     video: "/videos/reel/Reel84.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t84.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t84.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t84.png",
     title: {
       en: "Courtesy Visit to Deputy CM Eknath Shinde at Dare Village",
       mr: "दरे गावात उपमुख्यमंत्री एकनाथ शिंदे साहेबांची सदिच्छा भेट",
@@ -843,7 +843,7 @@ export const videos = [
     id: 85,
     video: "/videos/reel/Reel85.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t85.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t85.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t85.png",
     title: {
       en: "Review Meeting on Wai Taluka Organization and Development",
       mr: "वाई तालुक्यातील संघटनात्मक व विकासकामांचा आढावा",
@@ -853,7 +853,7 @@ export const videos = [
     id: 86,
     video: "/videos/reel/Reel86.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t86.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t86.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t86.png",
     title: {
       en: "Raising Serious Issues of ST Employees with the Labour Commissioner",
       mr: "एसटी कर्मचाऱ्यांच्या अन्यायाविरोधात कामगार आयुक्तांकडे तक्रार",
@@ -863,7 +863,7 @@ export const videos = [
     id: 87,
     video: "/videos/reel/Reel87.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t87.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t87.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t87.png",
     title: {
       en: "District President Yogesh Dada Phalke",
       mr: "जिल्हाध्यक्ष योगेश दादा फाळके",
@@ -873,7 +873,7 @@ export const videos = [
     id: 88,
     video: "/videos/reel/Reel88.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t88.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t88.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t88.png",
     title: {
       en: "Strong Stand for Workers' Rights and Benefits",
       mr: "कामगारांच्या न्याय्य हक्कांसाठी ठाम पुढाकार",
@@ -883,7 +883,7 @@ export const videos = [
     id: 89,
     video: "/videos/reel/Reel89.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t89.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t89.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t89.png",
     title: {
       en: "Hearing on ST Employees' Rights and Workplace Issues",
       mr: "एसटी कर्मचाऱ्यांच्या हक्कांसाठी कामगार आयुक्तांकडे सुनावणी",
@@ -893,7 +893,7 @@ export const videos = [
     id: 90,
     video: "/videos/reel/Reel90.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t90.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t90.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t90.png",
     title: {
       en: "Diwali Padwa Gathering and Festive Get-Together",
       mr: "दिवाळी पाडवा स्नेहमेळावा व फराळ कार्यक्रम",
@@ -903,7 +903,7 @@ export const videos = [
     id: 91,
     video: "/videos/reel/Reel91.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t91.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t91.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t91.png",
     title: {
       en: "Birthday Wishes to Minister Shambhuraj Desai",
       mr: "नामदार शंभूराज देसाई साहेबांना वाढदिवसाच्या हार्दिक शुभेच्छा",
@@ -913,7 +913,7 @@ export const videos = [
     id: 92,
     video: "/videos/reel/Reel92.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t92.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t92.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t92.png",
     title: {
       en: "Strong Response to Shiv Sena's Wai Taluka Outreach Tour",
       mr: "शिवसेनेच्या वाई तालुका संपर्क दौऱ्याला उत्स्फूर्त प्रतिसाद",
@@ -923,7 +923,7 @@ export const videos = [
     id: 93,
     video: "/videos/reel/Reel93.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t93.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t93.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t93.png",
     title: {
       en: "₹15 Lakh Funding Discussion for Water Supply in Pachpute Wadi",
       mr: "पाचपुतेवाडीच्या पाणीपुरवठ्यासाठी १५ लाखांच्या निधीबाबत चर्चा",
@@ -933,7 +933,7 @@ export const videos = [
     id: 94,
     video: "/videos/reel/Reel94.mp4",
     thumbnailMob: "/videos/thumbnail/mob/t94.webp",
-    thumbnailPc: "/videos/thumbnail/pc/t94.webp",
+    thumbnailPc: "/videos/thumbnail/pc/t94.png",
     title: {
       en: "Strengthening Shiv Sena's Organization Across Wai Taluka",
       mr: "वाई तालुक्यात शिवसेनेची संघटनात्मक बांधणी अधिक मजबूत",
