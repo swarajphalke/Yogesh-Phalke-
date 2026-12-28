@@ -742,7 +742,7 @@ export const videos = [
   {
     id: 75,
     video: "/videos/reel/Reel75.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t75.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t75.png",
     thumbnailPc: "/videos/thumbnail/pc/t75.png",
     title: {
       en: "Support Extended to Veer Jiva Mahale’s Legacy",
@@ -752,7 +752,7 @@ export const videos = [
   {
     id: 76,
     video: "/videos/reel/Reel76.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t76.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t76.png",
     thumbnailPc: "/videos/thumbnail/pc/t76.png",
     title: {
       en: "Shiv Sena Office Bearers’ Review Meeting",
@@ -762,7 +762,7 @@ export const videos = [
   {
     id: 77,
     video: "/videos/reel/Reel77.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t77.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t77.png",
     thumbnailPc: "/videos/thumbnail/pc/t77.png",
     title: {
       en: "Yogesh Phalke Meets Shambhuraj Desai",
@@ -772,7 +772,7 @@ export const videos = [
   {
     id: 78,
     video: "/videos/reel/Reel78.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t78.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t78.png",
     thumbnailPc: "/videos/thumbnail/pc/t78.png",
     title: {
       en: "Discussion with Shambhuraj Desai",
@@ -782,7 +782,7 @@ export const videos = [
   {
     id: 79,
     video: "/videos/reel/Reel79.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t79.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t79.png",
     thumbnailPc: "/videos/thumbnail/pc/t79.png",
     title: {
       en: "Meeting DCM Eknath Shinde at Daregaon",
@@ -792,7 +792,7 @@ export const videos = [
   {
     id: 80,
     video: "/videos/reel/Reel80.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t80.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t80.png",
     thumbnailPc: "/videos/thumbnail/pc/t80.png",
     title: {
       en: "Yuva Sena Review Meeting",
@@ -802,7 +802,7 @@ export const videos = [
   {
     id: 81,
     video: "/videos/reel/Reel81.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t81.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t81.png",
     thumbnailPc: "/videos/thumbnail/pc/t81.png",
     title: {
       en: "Raising Voice Against Poor Road Construction",
@@ -812,7 +812,7 @@ export const videos = [
   {
     id: 82,
     video: "/videos/reel/Reel82.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t82.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t82.png",
     thumbnailPc: "/videos/thumbnail/pc/t82.png",
     title: {
       en: "Meeting Workers and Understanding Their Issues in Shirwal MIDC",
@@ -822,7 +822,7 @@ export const videos = [
   {
     id: 83,
     video: "/videos/reel/Reel83.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t83.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t83.png",
     thumbnailPc: "/videos/thumbnail/pc/t83.png",
     title: {
       en: "Meeting with Guardian Minister Shambhuraj Desai",
@@ -832,7 +832,7 @@ export const videos = [
   {
     id: 84,
     video: "/videos/reel/Reel84.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t84.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t84.png",
     thumbnailPc: "/videos/thumbnail/pc/t84.png",
     title: {
       en: "Courtesy Visit to Deputy CM Eknath Shinde at Dare Village",
@@ -842,7 +842,7 @@ export const videos = [
   {
     id: 85,
     video: "/videos/reel/Reel85.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t85.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t85.png",
     thumbnailPc: "/videos/thumbnail/pc/t85.png",
     title: {
       en: "Review Meeting on Wai Taluka Organization and Development",
@@ -852,7 +852,7 @@ export const videos = [
   {
     id: 86,
     video: "/videos/reel/Reel86.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t86.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t86.png",
     thumbnailPc: "/videos/thumbnail/pc/t86.png",
     title: {
       en: "Raising Serious Issues of ST Employees with the Labour Commissioner",
@@ -862,7 +862,7 @@ export const videos = [
   {
     id: 87,
     video: "/videos/reel/Reel87.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t87.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t87.png",
     thumbnailPc: "/videos/thumbnail/pc/t87.png",
     title: {
       en: "District President Yogesh Dada Phalke",
@@ -872,7 +872,7 @@ export const videos = [
   {
     id: 88,
     video: "/videos/reel/Reel88.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t88.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t88.png",
     thumbnailPc: "/videos/thumbnail/pc/t88.png",
     title: {
       en: "Strong Stand for Workers' Rights and Benefits",
@@ -882,7 +882,7 @@ export const videos = [
   {
     id: 89,
     video: "/videos/reel/Reel89.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t89.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t89.png",
     thumbnailPc: "/videos/thumbnail/pc/t89.png",
     title: {
       en: "Hearing on ST Employees' Rights and Workplace Issues",
@@ -892,7 +892,7 @@ export const videos = [
   {
     id: 90,
     video: "/videos/reel/Reel90.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t90.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t90.png",
     thumbnailPc: "/videos/thumbnail/pc/t90.png",
     title: {
       en: "Diwali Padwa Gathering and Festive Get-Together",
@@ -902,7 +902,7 @@ export const videos = [
   {
     id: 91,
     video: "/videos/reel/Reel91.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t91.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t91.png",
     thumbnailPc: "/videos/thumbnail/pc/t91.png",
     title: {
       en: "Birthday Wishes to Minister Shambhuraj Desai",
@@ -912,7 +912,7 @@ export const videos = [
   {
     id: 92,
     video: "/videos/reel/Reel92.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t92.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t92.png",
     thumbnailPc: "/videos/thumbnail/pc/t92.png",
     title: {
       en: "Strong Response to Shiv Sena's Wai Taluka Outreach Tour",
@@ -922,7 +922,7 @@ export const videos = [
   {
     id: 93,
     video: "/videos/reel/Reel93.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t93.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t93.png",
     thumbnailPc: "/videos/thumbnail/pc/t93.png",
     title: {
       en: "₹15 Lakh Funding Discussion for Water Supply in Pachpute Wadi",
@@ -932,7 +932,7 @@ export const videos = [
   {
     id: 94,
     video: "/videos/reel/Reel94.mp4",
-    thumbnailMob: "/videos/thumbnail/mob/t94.webp",
+    thumbnailMob: "/videos/thumbnail/mob/t94.png",
     thumbnailPc: "/videos/thumbnail/pc/t94.png",
     title: {
       en: "Strengthening Shiv Sena's Organization Across Wai Taluka",
